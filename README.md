@@ -153,3 +153,18 @@ MIT © 2026 mrflippermen
 - Treat new content and dependency changes as reviewed pull requests; retain required attribution and licensing.
 
 The live site and this branch may differ until review and deployment are complete.
+
+## Release checklist
+
+| Quality gate | Evidence |
+| --- | --- |
+| Build | Successful production build from the lockfile |
+| Internationalization | Spanish and English routes checked |
+| Accessibility | Keyboard navigation, focus visibility, reduced motion |
+| SEO | Canonical URLs, actual sitemap and robots consistency |
+| Content | Source links, dates, verified claims and publication permission |
+| Performance | Record measured results, not invented metrics |
+
+## Editorial architecture
+
+Research articles should include a summary, scope, sources, limitations and publication date. Separate educational demonstrations from real-world assessments; never expose private evidence. Maintain equivalent summaries across locales. Drafts remain drafts until review.
