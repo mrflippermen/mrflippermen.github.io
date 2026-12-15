@@ -1,0 +1,162 @@
+---
+import { getLangFromUrl } from '../i18n/utils';
+
+interface Props {
+  label: string;
+  options: { id: string; label: string; count?: number }[];
+  total: number;
+  placeholder?: string;
+}
+
+const { label, options, total, placeholder } = Astro.props;
+const es = getLangFromUrl(Astro.url) === 'es';
+const singular = es ? 'resultado' : 'result';
+const plural = es ? 'resultados' : 'results';
+---
+
+<div class="archive-filter" data-archive-filter>
+  <div class="filter-tools" data-filter-tools hidden>
+    {placeholder && (
+      <label class="archive-search">
+        <span>{es ? 'Buscar' : 'Search'}</span>
+        <input type="search" data-filter-search placeholder={placeholder} autocomplete="off" />
+      </label>
+    )}
+    <div class="archive-options" role="group" aria-label={label}>
+      <button type="button" data-filter-option="" aria-pressed="true">
+        {es ? 'Todos' : 'All'}
+      </button>
+      {options.map(({ id, label: name, count }) => (
+        <button type="button" data-filter-option={id} aria-pressed="false">
+          {name}{count !== undefined && <span class="option-count" aria-hidden="true">{count}</span>}
+        </button>
+      ))}
+    </div>
+    <p class="filter-result" role="status" aria-atomic="true"
+      data-filter-count data-singular={singular} data-plural={plural}>
+      {total} {total === 1 ? singular : plural}
+    </p>
+  </div>
+  <p class="filter-empty" data-filter-empty hidden>
+    {es ? 'Sin resultados. Prueba otra búsqueda o elige otro filtro.' : 'No results. Try a different search or choose another filter.'}
+  </p>
+  <slot />
+</div>
+
+<script>
+  const normalize = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-archive-filter]')) {
+    const tools = root.querySelector<HTMLElement>('[data-filter-tools]');
+    const search = root.querySelector<HTMLInputElement>('[data-filter-search]');
+    const count = root.querySelector<HTMLElement>('[data-filter-count]');
+    const empty = root.querySelector<HTMLElement>('[data-filter-empty]');
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-filter-option]')];
+    const rows = [...root.querySelectorAll<HTMLElement>('[data-filter-item]')].map((element) => ({
+      element,
+      text: normalize(element.dataset.filterText ?? ''),
+      group: element.dataset.filterGroup,
+      tags: normalize(element.dataset.filterTags ?? ''),
+    }));
+    let active = buttons[0];
+
+    function render() {
+      const query = normalize(search?.value ?? '');
+      const filter = active.dataset.filterOption ?? '';
+      let total = 0;
+
+      for (const row of rows) {
+        const inGroup = !filter || row.group === filter || row.tags.includes(normalize(filter));
+        const visible = inGroup && row.text.includes(query);
+        row.element.hidden = !visible;
+        if (visible) total++;
+      }
+
+      if (count) count.textContent = `${total} ${total === 1 ? count.dataset.singular : count.dataset.plural}`;
+      if (empty) empty.hidden = total !== 0;
+    }
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        active.setAttribute('aria-pressed', 'false');
+        active = button;
+        active.setAttribute('aria-pressed', 'true');
+        render();
+      });
+    }
+    search?.addEventListener('input', render);
+    if (tools) tools.hidden = false;
+    render();
+  }
+</script>
+
+<style>
+  .archive-filter :global([hidden]) { display: none !important; }
+
+  .filter-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: .8rem .65rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .archive-search {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: .75rem;
+    border: 1px solid var(--site-line);
+    background: var(--site-bg);
+    padding: .12rem .35rem .12rem .75rem;
+    color: var(--site-accent);
+    font: 700 .76rem/1.3 var(--font-mono);
+  }
+
+  .archive-search:focus-within { border-color: var(--site-accent); }
+
+  .archive-search input {
+    min-width: 0;
+    width: 100%;
+    min-height: 2.65rem;
+    padding: .35rem .5rem;
+    color-scheme: dark;
+    border: 0;
+    background: none;
+    color: var(--site-ink);
+    font: 400 .9rem/1.4 var(--font-sans);
+  }
+
+  .archive-search input::placeholder { color: var(--site-muted); opacity: .85; }
+  .archive-search input:focus-visible { outline-offset: -2px; }
+
+  .archive-options { display: flex; flex-wrap: wrap; gap: .42rem; }
+
+  .archive-options button {
+    min-height: 2.3rem;
+    padding: .3rem .65rem;
+    border: 1px solid var(--site-line);
+    background: var(--site-bg);
+    color: var(--site-ink);
+    font: 600 .72rem/1.3 var(--font-mono);
+    cursor: pointer;
+  }
+
+  .archive-options button:hover { border-color: var(--site-berry); }
+  .archive-options button[aria-pressed='true'] {
+    border-color: var(--site-accent);
+    background: var(--site-accent);
+    color: var(--site-bg);
+  }
+
+  .option-count { margin-inline-start: .45rem; }
+  .filter-result { color: var(--site-muted); font: .72rem/1.4 var(--font-mono); padding-bottom: .5rem; white-space: nowrap; }
+  .filter-empty { padding: 1.4rem 0; border-top: 1px solid var(--site-line); color: var(--site-ink); }
+
+  @media (max-width: 40rem) {
+    .filter-tools { grid-template-columns: 1fr; }
+    .filter-result { padding-bottom: 0; }
+    .archive-options button { min-height: 2.75rem; }
+  }
+</style>

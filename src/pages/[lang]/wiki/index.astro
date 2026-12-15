@@ -1,255 +1,88 @@
 ---
 import { getCollection } from 'astro:content';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import AwardCard from '../../../components/AwardCard.astro';
-import { getLangFromUrl, useTranslations } from '../../../i18n/utils';
+import ArchiveFilter from '../../../components/ArchiveFilter.astro';
+import ArchiveLayout from '../../../layouts/ArchiveLayout.astro';
+import { getLangFromUrl } from '../../../i18n/utils';
 
 export function getStaticPaths() {
-  return [
-    {params: {lang: 'en'}},
-    {params: {lang: 'es'}},
-  ];
+  return ['es', 'en'].map((lang) => ({ params: { lang } }));
 }
 
 const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
+const es = lang === 'es';
+const title = es ? 'Wiki técnica' : 'Technical wiki';
+const description = es
+  ? 'Referencias de seguridad organizadas por tema.'
+  : 'Security references organized by topic.';
+const entries = await getCollection('wiki');
+entries.sort((a, b) => a.data.title.localeCompare(b.data.title, lang));
 
-const allWiki = await getCollection('wiki');
-// Sort by title alphabetically
-allWiki.sort((a, b) => a.data.title.localeCompare(b.data.title));
-
-// Build category facets (ordered, with counts) for the filter bar.
-const CATEGORY_ORDER = ['Web', 'AD', 'Exploitation', 'Forensics', 'Other'];
-const CATEGORY_LABELS: Record<string, string> = {
-  Web: 'Web', AD: 'Active Directory', Exploitation: 'Explotación',
-  Forensics: 'Forense', Other: 'Otros',
+const categories = {
+  Web: 'Web',
+  AD: 'Active Directory',
+  Forensics: es ? 'Análisis forense' : 'Forensics',
+  Exploitation: es ? 'Explotación' : 'Exploitation',
+  Other: es ? 'Otros' : 'Other',
 };
-const counts = new Map<string, number>();
-for (const e of allWiki) {
-  const c = e.data.category ?? 'Other';
-  counts.set(c, (counts.get(c) ?? 0) + 1);
+const categoryCounts = new Map<string, number>();
+for (const { data } of entries) {
+  const category = data.category ?? 'Other';
+  categoryCounts.set(category, (categoryCounts.get(category) ?? 0) + 1);
 }
-const facets = CATEGORY_ORDER.filter((c) => counts.has(c)).map((c) => ({
-  id: c, label: CATEGORY_LABELS[c] ?? c, count: counts.get(c) ?? 0,
-}));
+const options = Object.entries(categories)
+  .filter(([id]) => categoryCounts.has(id))
+  .map(([id, label]) => ({ id, label, count: categoryCounts.get(id) }));
 ---
 
-<BaseLayout title={`Knowledge Vault | ${t('nav.wiki')}`}>
-  <div class="vault-container">
-    
-    <div class="vault-header">
-      <h1 class="vault-title"><i class="fas fa-book-dead"></i> INTELLIGENCE VAULT ({lang.toUpperCase()})</h1>
-      <p class="vault-subtitle">
-        {lang === 'es' ? 'Repositorio Central de Tácticas, Tradecraft & Explotación.' : 'Central Repository for Field Tactics, Tradecraft & Exploitation.'}
-      </p>
-      
-      <div class="vault-meta">
-        <span class="meta-item">RECORDS: {allWiki.length}</span>
-        <span class="meta-item">CLEARANCE: LEVEL 5</span>
-        <span class="meta-item active">STATUS: ONLINE</span>
-      </div>
+<ArchiveLayout title={title} description={description}>
+  <ArchiveFilter label={es ? 'Temas de la wiki' : 'Wiki topics'} options={options} total={entries.length}
+    placeholder={es ? 'Título o tema' : 'Title or topic'}>
+    <div class="wiki-ledger">
+      {entries.map(({ slug, data }) => {
+        const category = data.category ?? 'Other';
+        return (
+          <article class="wiki-row" data-filter-item data-filter-group={category}
+            data-filter-text={`${data.title} ${categories[category]}`}>
+            <span class="wiki-topic">{categories[category]}</span>
+            <div class="wiki-copy">
+              <h2><a href={`/${lang}/wiki/${slug}/`}>{data.title}</a></h2>
+              {data.description && <p>{data.description}</p>}
+            </div>
+            <span class="wiki-open" aria-hidden="true">↗</span>
+          </article>
+        );
+      })}
     </div>
-    
-    <nav class="vault-filter" aria-label={lang === 'es' ? 'Filtrar por categoría' : 'Filter by category'}>
-      <button class="filter-chip is-active" data-filter="all" aria-pressed="true">
-        {lang === 'es' ? 'Todos' : 'All'} <span class="chip-count">{allWiki.length}</span>
-      </button>
-      {facets.map((f) => (
-        <button class="filter-chip" data-filter={f.id} aria-pressed="false">
-          {f.label} <span class="chip-count">{f.count}</span>
-        </button>
-      ))}
-    </nav>
-
-    <div class="vault-grid">
-      {allWiki.map((entry) => (
-        <div class="vault-cell" data-category={entry.data.category ?? 'Other'}>
-          <AwardCard
-              title={entry.data.title}
-              subtitle={entry.data.description || 'Classified Document'}
-              link={`/${lang}/wiki/${entry.slug}`}
-              image={entry.data.image}
-          >
-              <div class="tags-container">
-                  <span class="cert-tag">DOC</span>
-                  {entry.data.category && <span class="cert-tag">{entry.data.category}</span>}
-                  <span class="cert-id">ID: {entry.slug.substring(0,6).toUpperCase()}</span>
-              </div>
-          </AwardCard>
-        </div>
-      ))}
-    </div>
-
-    <p class="vault-empty" hidden>{lang === 'es' ? 'Sin registros en esta categoría.' : 'No records in this category.'}</p>
-
-  </div>
-
-  <script>
-    const chips = document.querySelectorAll<HTMLButtonElement>('.filter-chip');
-    const cells = document.querySelectorAll<HTMLElement>('.vault-cell');
-    const empty = document.querySelector<HTMLElement>('.vault-empty');
-    chips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        const filter = chip.dataset.filter;
-        chips.forEach((c) => {
-          const on = c === chip;
-          c.classList.toggle('is-active', on);
-          c.setAttribute('aria-pressed', String(on));
-        });
-        let shown = 0;
-        cells.forEach((cell) => {
-          const match = filter === 'all' || cell.dataset.category === filter;
-          cell.hidden = !match;
-          if (match) shown++;
-        });
-        if (empty) empty.hidden = shown !== 0;
-      });
-    });
-  </script>
-</BaseLayout>
+  </ArchiveFilter>
+</ArchiveLayout>
 
 <style>
-  .vault-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 3rem 1rem;
-    font-family: var(--font-sans);
+  .wiki-ledger {
+    border-top: 1px solid var(--site-line);
+    border-left: .25rem solid var(--site-berry-ink);
   }
-
-  /* HEADER */
-  .vault-header {
-    text-align: center;
-    margin-bottom: 4rem;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 2rem;
-  }
-
-  .vault-title {
-    font-size: 2.5rem;
-    color: var(--text-primary);
-    margin: 0;
-    font-weight: 900;
-    letter-spacing: -1px;
-    font-family: 'Share Tech Mono', monospace;
-  }
-  
-  .vault-title i { color: var(--red-team); margin-right: 0.5rem; }
-
-  .vault-subtitle {
-    font-size: 1.1rem;
-    color: var(--text-secondary);
-    margin: 0.5rem 0 1.5rem 0;
-    font-family: var(--font-mono);
-  }
-
-  .vault-meta {
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-    color: var(--blue-team);
-    display: inline-flex;
-    justify-content: center;
-    gap: 2rem;
-    background: var(--bg-panel);
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
-    border: 1px solid var(--border-color);
-  }
-
-  .meta-item.active { color: var(--success-color, #10B981); }
-
-  /* FILTER BAR */
-  .vault-filter {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    justify-content: center;
-    margin-bottom: 2.5rem;
-  }
-
-  .filter-chip {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.5px;
-    color: var(--text-secondary);
-    background: var(--bg-panel);
-    border: 1px solid var(--border-color);
-    padding: 0.45rem 0.9rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    transition: color 0.2s, border-color 0.2s, background 0.2s;
-  }
-
-  .filter-chip:hover {
-    color: var(--text-primary);
-    border-color: var(--border-bright);
-  }
-
-  .filter-chip:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
-  }
-
-  .filter-chip.is-active {
-    color: var(--blue-team);
-    border-color: var(--blue-team);
-    background: rgba(0, 240, 255, 0.06);
-  }
-
-  .chip-count {
-    font-size: 0.68rem;
-    color: var(--text-muted);
-    background: var(--bg-main);
-    padding: 0.05rem 0.4rem;
-    border-radius: 999px;
-  }
-
-  .filter-chip.is-active .chip-count { color: var(--blue-team); }
-
-  .vault-empty {
-    text-align: center;
-    font-family: var(--font-mono);
-    color: var(--text-muted);
-    padding: 3rem 0;
-  }
-
-  /* GRID */
-  .vault-grid {
+  .wiki-row {
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 2rem;
+    grid-template-columns: minmax(7.5rem, .45fr) minmax(0, 2.35fr) auto;
+    align-items: baseline;
+    gap: .3rem 1rem;
+    min-width: 0;
+    border-bottom: 1px solid var(--site-line);
+    padding: .86rem clamp(.55rem, 1.5vw, 1.15rem);
+    transition: background-color .18s;
   }
-
-  .vault-cell[hidden] { display: none; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .filter-chip { transition: none; }
-  }
-
-  /* TAGS inside AwardCard slot */
-  .tags-container {
-    margin-top: 1rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    align-items: center;
-  }
-
-  .cert-tag {
-    display: inline-block;
-    background: var(--bg-main);
-    padding: 0.2rem 0.6rem;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    color: var(--text-secondary);
-    border: 1px solid var(--border-color);
-  }
-  
-  .cert-id {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    margin-left: auto;
-    font-family: var(--font-mono);
+  .wiki-row:is(:hover, :focus-within) { background: color-mix(in srgb, var(--site-ink) 7%, transparent); }
+  .wiki-topic { color: var(--site-berry); font: .73rem/1.4 var(--font-mono); }
+  .wiki-copy h2 { font-size: clamp(1rem, 1.6vw, 1.28rem); line-height: 1.27; overflow-wrap: anywhere; }
+  .wiki-copy p { margin-top: .25rem; color: var(--site-muted); font-size: .88rem; line-height: 1.5; }
+  .wiki-copy a { color: var(--site-ink); text-shadow: none; }
+  .wiki-copy a::after { content: ''; position: absolute; inset: 0; }
+  .wiki-copy a:focus-visible { outline: none; }
+  .wiki-copy a:focus-visible::after { outline: 2px solid var(--site-accent); outline-offset: -1px; }
+  .wiki-open { color: var(--site-accent); font: .95rem/1 var(--font-mono); }
+  @media (max-width: 37rem) {
+    .wiki-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .wiki-topic { grid-column: 1 / -1; }
   }
 </style>

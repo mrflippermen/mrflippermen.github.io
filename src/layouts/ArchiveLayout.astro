@@ -1,0 +1,87 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<BaseLayout title={`${title} | FLIPPERMEN`} description={description}>
+  <div class="archive">
+    <header class="archive-masthead">
+      <div class="archive-header-copy">
+        <h1>{title}<span aria-hidden="true">.</span></h1>
+        <p>{description}</p>
+      </div>
+      <div class="archive-ink" aria-hidden="true"></div>
+    </header>
+    <slot />
+  </div>
+</BaseLayout>
+
+<style>
+  .archive {
+    width: min(100% - clamp(2rem, 8vw, 8rem), 78rem);
+    margin: clamp(1.5rem, 4vw, 3.15rem) auto 0;
+    color: var(--site-ink);
+    min-width: 0;
+  }
+
+  .archive-masthead {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    border-top: .34rem solid var(--site-berry-ink);
+    background: var(--site-ink);
+    color: var(--site-bg);
+    margin-bottom: clamp(1.45rem, 3.2vw, 2.6rem);
+    overflow: hidden;
+  }
+
+  .archive-header-copy {
+    position: relative;
+    padding: clamp(1.08rem, 3vw, 2.55rem);
+    width: min(100%, 44rem);
+  }
+
+  .archive-masthead h1 {
+    font: italic 800 clamp(2.9rem, 8vw, 6.9rem)/.94 var(--site-display);
+    letter-spacing: -.025em;
+    overflow-wrap: anywhere;
+  }
+
+  .archive-masthead h1 span { color: var(--site-berry-ink); }
+
+  .archive-masthead p {
+    max-width: 34rem;
+    margin-top: .65rem;
+    color: #392f2c;
+    font-size: clamp(.9rem, 1.5vw, 1.06rem);
+  }
+
+  .archive-ink {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 auto;
+    width: 27%;
+    background: radial-gradient(var(--site-berry-ink) .75px, transparent 1.15px) 0 0 / 5px 5px;
+    mask-image: linear-gradient(138deg, transparent 26%, rgb(0 0 0 / .25) 50%, #000 98%);
+    animation: ink-press .55s ease-out both;
+  }
+
+  @keyframes ink-press {
+    from { opacity: 0; }
+    to { opacity: .72; }
+  }
+
+  @media (max-width: 40rem) {
+    .archive-ink { width: 32%; opacity: .45; animation: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .archive-ink { opacity: .55; animation: none; }
+  }
+</style>
