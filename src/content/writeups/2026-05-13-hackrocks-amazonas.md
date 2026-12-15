@@ -5,7 +5,7 @@ description: "Reto web: bypass de autenticación vía SQL injection, subida de w
 excerpt: "SQLi para saltar el login → subir webshell PHP → RCE → lectura de la flag."
 platform: "CTF"
 difficulty: "Medium"
-image: "/images/ctf.svg"
+image: "/images/press/hackrocks-amazonas.webp"
 tags:
   - "Web"
   - "SQLi"

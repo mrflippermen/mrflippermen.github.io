@@ -5,7 +5,7 @@ description: "Forense de imagen E01 (host BLUEBOX) con Velociraptor headless: re
 excerpt: "DFIR sobre un E01: Velociraptor por WinRM, recuperación por MFT del chat borrado, Tactical RMM en el registro y la cuenta XMPP en SQLite."
 platform: "HTB"
 difficulty: "Easy"
-image: "/images/blog/holmes-s02.svg"
+image: "/images/press/holmes2026-s02-bottle-out.webp"
 tags:
   - "DFIR"
   - "Velociraptor"
