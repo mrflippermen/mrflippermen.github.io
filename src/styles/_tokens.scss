@@ -24,6 +24,14 @@ $font-display: 'Share Tech Mono', monospace;
     --bg-card:   #0A0A0A;
     --bg-panel:  #0f0f0f;
     --bg-glass:  rgba(15, 15, 15, 0.8);
+    --site-bg:   #100e0f;
+    --site-ink:  #f1e5ce;
+    --site-accent: #d5f52e;
+    --site-berry: #f05a87;
+    --site-berry-ink: #a81945;
+    --site-muted: #c3b8a7;
+    --site-line: #423835;
+    --site-display: 'Barlow Condensed', 'Arial Narrow', var(--font-sans);
 
     // --- Text ---
     // Contrast vs --bg-main (#050505): primary ~21:1, secondary ~9:1, muted ~5.2:1.
@@ -51,14 +59,13 @@ $font-display: 'Share Tech Mono', monospace;
 
     // --- Z-index scale ---
     // Semantic layers, low numbers. Page content stays at 0–2.
-    // scanline overlay < mobile nav dropdown < sticky header < skip link.
-    --z-scanline:     50;
+    // mobile nav dropdown < sticky header < skip link.
     --z-nav-dropdown: 90;
     --z-header:       100;
     --z-skip-link:    200;
 
     // --- Focus ring (keyboard navigation) ---
-    --focus-ring: var(--blue-team);
+    --focus-ring: var(--site-accent);
 
     // --- Shadows ---
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);

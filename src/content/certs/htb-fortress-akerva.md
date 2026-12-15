@@ -6,7 +6,6 @@ level: "Hard"
 platform: "Hack The Box"
 category: "Fortress"
 duration: "Multi-Flag Challenge"
-image: "/images/about/ctf-blue.png"
 certId: "akerva-fortress-2025"
 tags: ["HTB", "Fortress", "Akerva", "Red Team", "Corporate Network", "Active Directory", "Credential Attacks"]
 ---

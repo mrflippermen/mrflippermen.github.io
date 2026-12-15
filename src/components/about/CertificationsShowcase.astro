@@ -27,7 +27,7 @@ const es   = lang === 'es';
       title='Certified Blue Teamer (CBTeamer)'
       subtitle="The SecOps Group · Ene 2026"
       image="/images/about/cbteamer.png"
-      link="/certs/cbteamer"
+      link={`/${lang}/certs/cbteamer/`}
     >
       <p>{es ? 'DFIR, análisis en Splunk, forense de memoria y explotación de Active Directory.' : 'DFIR, Splunk analysis, memory forensics, and Active Directory exploitation.'}</p>
     </AwardCard>
@@ -64,36 +64,36 @@ const es   = lang === 'es';
       title='Certified AD Red Team Specialist'
       subtitle="ID: 697ea4d4fbb... | Feb 2026"
       image="/images/about/cwl-ad-rts.png"
-      link="/certs/ad-rts"
+      link={`/${lang}/certs/ad-rts/`}
     />
     <AwardCard
       title='Certified Web Red Team Analyst'
       subtitle="ID: 6983d6b090d... | Feb 2026"
       image="/images/about/cwl-web-rta.png"
-      link="/certs/web-rta"
+      link={`/${lang}/certs/web-rta/`}
     />
   </div>
 
   <!-- HTB Pro Labs Matrix -->
   <h3 class="subsection-title">Hack The Box Pro Labs (100% {es ? 'Completados' : 'Completed'})</h3>
   <div class="feature-grid">
-    <AwardCard title='Cybernetics' subtitle="APT & Phishing" image="/images/about/Cybernetics.jpg" link="/certs/cybernetics" />
-    <AwardCard title='APTLabs' subtitle="Lateral Movement" image="/images/about/aptlabs.jpg" link="/certs/aptlabs" />
-    <AwardCard title='RastaLabs' subtitle="EDR Evasion" image="/images/about/rastalab.jpg" link="/certs/rastalabs" />
-    <AwardCard title='Offshore' subtitle="AD Trusts" image="/images/about/Offshore.jpg" link="/certs/offshore" />
-    <AwardCard title='Zephyr' subtitle="Pivoting" image="/images/about/Zephyr.jpg" link="/certs/zephyr" />
-    <AwardCard title='Dante' subtitle="Exploit Dev" image="/images/about/dante.jpg" link="/certs/dante" />
+    <AwardCard title='Cybernetics' subtitle="APT & Phishing" image="/images/about/Cybernetics.jpg" link={`/${lang}/certs/cybernetics/`} />
+    <AwardCard title='APTLabs' subtitle="Lateral Movement" image="/images/about/aptlabs.jpg" link={`/${lang}/certs/aptlabs/`} />
+    <AwardCard title='RastaLabs' subtitle="EDR Evasion" image="/images/about/rastalab.jpg" link={`/${lang}/certs/rastalabs/`} />
+    <AwardCard title='Offshore' subtitle="AD Trusts" image="/images/about/Offshore.jpg" link={`/${lang}/certs/offshore/`} />
+    <AwardCard title='Zephyr' subtitle="Pivoting" image="/images/about/Zephyr.jpg" link={`/${lang}/certs/zephyr/`} />
+    <AwardCard title='Dante' subtitle="Exploit Dev" image="/images/about/dante.jpg" link={`/${lang}/certs/dante/`} />
   </div>
 
   <!-- HTB Fortresses -->
   <h3 class="subsection-title">Hack The Box Fortresses (100% {es ? 'Completadas' : 'Completed'})</h3>
   <div class="feature-grid">
-    <AwardCard title='Akerva' subtitle={es ? 'Fortaleza HTB' : 'HTB Fortress'} image="/images/about/ctf-blue.png" fit="contain" link="/certs/htb-fortress-akerva" />
-    <AwardCard title='AWS' subtitle={es ? 'Fortaleza HTB' : 'HTB Fortress'} image="/images/about/ctf-blue.png" fit="contain" link="/certs/htb-fortress-aws" />
-    <AwardCard title='Context' subtitle={es ? 'Fortaleza HTB' : 'HTB Fortress'} image="/images/about/ctf-blue.png" fit="contain" link="/certs/htb-fortress-context" />
-    <AwardCard title='Faraday' subtitle={es ? 'Fortaleza HTB' : 'HTB Fortress'} image="/images/about/ctf-blue.png" fit="contain" link="/certs/htb-fortress-faraday" />
-    <AwardCard title='Jet' subtitle={es ? 'Fortaleza HTB' : 'HTB Fortress'} image="/images/about/ctf-blue.png" fit="contain" link="/certs/htb-fortress-jet" />
-    <AwardCard title='Synacktiv' subtitle={es ? 'Fortaleza HTB' : 'HTB Fortress'} image="/images/about/ctf-blue.png" fit="contain" link="/certs/htb-fortress-synacktiv" />
+    <AwardCard title='Akerva' subtitle={es ? 'Fortaleza HTB' : 'HTB Fortress'} link={`/${lang}/certs/htb-fortress-akerva/`} />
+    <AwardCard title='AWS' subtitle={es ? 'Fortaleza HTB' : 'HTB Fortress'} link={`/${lang}/certs/htb-fortress-aws/`} />
+    <AwardCard title='Context' subtitle={es ? 'Fortaleza HTB' : 'HTB Fortress'} link={`/${lang}/certs/htb-fortress-context/`} />
+    <AwardCard title='Faraday' subtitle={es ? 'Fortaleza HTB' : 'HTB Fortress'} link={`/${lang}/certs/htb-fortress-faraday/`} />
+    <AwardCard title='Jet' subtitle={es ? 'Fortaleza HTB' : 'HTB Fortress'} link={`/${lang}/certs/htb-fortress-jet/`} />
+    <AwardCard title='Synacktiv' subtitle={es ? 'Fortaleza HTB' : 'HTB Fortress'} link={`/${lang}/certs/htb-fortress-synacktiv/`} />
   </div>
 </section>
 
@@ -108,16 +108,16 @@ const es   = lang === 'es';
     margin-bottom: 2rem;
     border-bottom: 2px solid var(--border-color);
     padding-bottom: 0.5rem;
-    font-family: 'Share Tech Mono', monospace;
+    font-family: var(--site-display);
   }
   
-  .section-title :global(svg) { color: var(--blue-team); margin-right: 0.5rem; }
+  .section-title :global(svg) { color: var(--site-accent); margin-right: 0.5rem; }
 
   .subsection-title {
     font-size: 1.4rem;
     color: var(--text-secondary);
     margin: 3rem 0 1.5rem;
-    font-family: 'Share Tech Mono', monospace;
+    font-family: var(--site-display);
   }
 
   .cert-showcase {
@@ -126,7 +126,7 @@ const es   = lang === 'es';
 
   .cert-showcase-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
     gap: 2rem;
   }
 
@@ -146,7 +146,7 @@ const es   = lang === 'es';
 
   .feature-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
     gap: 2rem;
   }
 

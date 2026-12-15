@@ -6,7 +6,6 @@ level: "Hard"
 platform: "Hack The Box"
 category: "Fortress"
 duration: "Multi-Flag Challenge"
-image: "/images/about/ctf-blue.png"
 certId: "jet-fortress-2025"
 tags: ["HTB", "Fortress", "Jet", "Web", "Pipelines", "API Abuse", "Data Exfiltration"]
 ---

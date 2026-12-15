@@ -6,7 +6,6 @@ level: "Hard"
 platform: "Hack The Box"
 category: "Fortress"
 duration: "Multi-Flag Challenge"
-image: "/images/about/ctf-blue.png"
 certId: "faraday-fortress-2025"
 tags: ["HTB", "Fortress", "Faraday", "Vulnerability Management", "Ofensivo", "Web", "SSTI", "Privilege Escalation"]
 ---
