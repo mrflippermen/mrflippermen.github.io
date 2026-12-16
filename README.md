@@ -51,3 +51,9 @@ Abre [localhost:4321/es/](http://localhost:4321/es/). Para revisar el resultado 
 [Portfolio quality](.github/workflows/portfolio-ci.yml) instala las dependencias desde el archivo de bloqueo, compila y comprueba ambas portadas. Al integrar cambios en `main`, [GitHub Actions](.github/workflows/deploy.yml) publica el sitio en GitHub Pages.
 
 MIT © 2026 mrflippermen
+
+## Imágenes adaptables
+
+Durante `npm run build`, [la integración de imágenes](scripts/images.mjs) genera variantes WebP para las imágenes con `data-widths` y `sizes`. Por ejemplo, una miniatura de 84 píxeles puede usar `data-widths="84 168" sizes="84px"`. Los originales siguen disponibles para compartir y descargar. El servidor de desarrollo usa los originales.
+
+Ejecuta `node scripts/check-images.mjs` después de compilar para verificar cada ancho declarado. Usa `npm run preview` para evaluar la descarga de las variantes de producción.

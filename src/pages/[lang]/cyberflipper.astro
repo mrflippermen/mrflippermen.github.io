@@ -70,10 +70,9 @@ const milestones = [
       </div>
       <figure class="cover-print">
         <picture>
-          <source srcset="/images/cyberflippers-atelier-small.webp" media="(max-width: 33rem)" />
           <img
             src="/images/cyberflippers-atelier.webp"
-            width="1200" height="800"
+            width="1200" data-widths="360 540 800 1200" sizes="(max-width: 49rem) 92vw, 560px" height="800"
             alt={es ? 'Mini Flipper y otro robot trabajan juntos en una mesa de electrónica, con los Andes al fondo.' : 'Mini Flipper and another robot share an electronics workbench with the Andes in the background.'}
             fetchpriority="high"
           />
@@ -108,7 +107,7 @@ const milestones = [
           : 'Milestones from the team and its members in cybersecurity competitions.'}</p>
       </div>
       <figure class="archive-photo">
-        <img src="/images/about/representacion.jpg" width="1280" height="576"
+        <img src="/images/about/representacion.jpg" width="1280" data-widths="480 800 1280" sizes="(max-width: 70rem) 94vw, 1080px" height="576"
           alt={es ? 'Participantes del Latin America Cybersecurity Challenge reunidos en el escenario con la bandera de Ecuador.' : 'Latin America Cybersecurity Challenge participants holding the Ecuadorian flag on stage.'}
           loading="lazy" decoding="async" />
         <figcaption>{es ? 'Archivo del portafolio / Latin America Cybersecurity Challenge' : 'Portfolio archive / Latin America Cybersecurity Challenge'}</figcaption>
