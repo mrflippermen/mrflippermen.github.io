@@ -2,13 +2,18 @@
 import { getLangFromUrl } from '../../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
+const fortresses = ['AWS', 'Context', 'Akerva', 'Faraday', 'Jet', 'Synacktiv'];
 const es = lang === 'es';
 ---
 
 <header class="profile-header">
   <figure class="portrait-print">
     <img src="/images/flippermen-portrait.webp" alt="Esteban Jiménez" width="840" height="1260" fetchpriority="high" />
-    <figcaption>Esteban Jiménez / FLIPPERMEN</figcaption>
+    <figcaption>
+      <a class="rank-ticket" href="#profile-results">
+        <img src="/images/emblems/top19.svg" width="344" height="104" alt={es ? 'FLIPPERMEN · Top 19 mundial de Hack The Box, diciembre de 2026' : 'FLIPPERMEN · Hack The Box global top 19, December 2026'} />
+      </a>
+    </figcaption>
   </figure>
 
   <div class="identity">
@@ -34,11 +39,34 @@ const es = lang === 'es';
       </div>
     </dl>
 
+    <nav aria-label="Hack The Box Fortresses" class="fortress-strip">
+      {fortresses.map(name => (
+        <a href={`/${lang}/certs/htb-fortress-${name.toLowerCase()}/`}>
+          <img src={`/images/emblems/${name.toLowerCase()}.webp`} width="64" height="64" alt="" />
+          <span>{name}</span>
+        </a>
+      ))}
+    </nav>
     <a class="profile-contact" href={`/${lang}/contact/`}>{es ? 'Contacto y perfiles' : 'Contact and profiles'} <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 
 <style>
+  .rank-ticket { display: block; position: relative; overflow: hidden; width: min(100%, 15rem); margin: .35rem auto 0; }
+  .rank-ticket img { width: 100%; height: auto; display: block; }
+  .fortress-strip { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: .45rem; }
+  .fortress-strip a { display: grid; justify-items: center; gap: .3rem; color: var(--site-bg); font: bold .68rem/1.4 var(--font-mono); }
+  .fortress-strip img { width: min(100%, 4rem); height: auto; background: black; }
+  .fortress-strip a:focus-visible { outline: 2px solid var(--site-berry-ink); }
+  @media (min-width: 42.01rem) and (max-width: 59rem), (max-width: 30rem) {
+    .fortress-strip { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .rank-ticket::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 38%, #fff7 50%, transparent 62%); animation: glint 1.7s .6s 2 both; }
+    @keyframes glint { from { transform: translateX(-100%); } 65%, to { transform: translateX(100%); } }
+    .fortress-strip img { transition: transform .2s ease; }
+    .fortress-strip a:is(:hover,:focus-visible) img { transform: translateY(-4px) rotate(-4deg); }
+  }
   .role { font: 700 .85rem/1.4 var(--font-mono); letter-spacing: .12em; margin-bottom: .8rem; color: #852041; }
   @media (prefers-reduced-motion: no-preference) {
     @keyframes settle { from { transform: translateY(14px) rotate(-3deg); opacity: .45; } to { transform: none; opacity: 1; } }
@@ -68,7 +96,7 @@ const es = lang === 'es';
     padding: .45rem;
     box-shadow: .3rem .3rem 0 #a5907c;
   }
-  .portrait-print img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 4.5; object-fit: cover; object-position: center 35%; }
+  .portrait-print > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 4.5; object-fit: cover; object-position: center 35%; }
   .portrait-print figcaption { padding: .45rem .24rem .14rem; font: .67rem/1.42 var(--font-mono); }
   .identity { min-width: 0; }
   h1 {
@@ -105,7 +133,7 @@ const es = lang === 'es';
   @media (max-width: 42rem) {
     .profile-header { grid-template-columns: 1fr; }
     .portrait-print { grid-row: 2; }
-    .portrait-print img { aspect-ratio: 1.33; }
+    .portrait-print > img { aspect-ratio: 1.33; }
     h1 { font-size: clamp(2.75rem, 12.6vw, 5rem); line-height: .94; }
     h1 > span { display: inline; }
   }
