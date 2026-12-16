@@ -58,16 +58,34 @@ const plural = es ? 'resultados' : 'results';
       group: element.dataset.filterGroup,
       tags: normalize(element.dataset.filterTags ?? ''),
     }));
-    let active = buttons[0];
+    const params = new URLSearchParams(location.search);
+    let active = buttons.find(b => b.dataset.filterOption === params.get('group')) ?? buttons[0];
+    if (search) search.value = params.get('q') ?? '';
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button === active));
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    function update() {
+      render();
+      const url = new URL(location.href);
+      const values = { q: search?.value.trim(), group: active.dataset.filterOption };
+      for (const [key, value] of Object.entries(values)) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      history.replaceState(history.state, '', url);
+    }
 
     function render() {
-      const query = normalize(search?.value ?? '');
+      const words = normalize(search?.value ?? '').split(/\s+/).filter(Boolean);
       const filter = active.dataset.filterOption ?? '';
       let total = 0;
 
       for (const row of rows) {
         const inGroup = !filter || row.group === filter || row.tags.includes(normalize(filter));
-        const visible = inGroup && row.text.includes(query);
+        const visible = inGroup && words.every(word => row.text.includes(word));
+        if (visible && row.element.hidden && !reduced.matches) {
+          row.element.animate([{ opacity: .45, translate: '-6px 0' }, { opacity: 1, translate: '0 0' }],
+            { duration: 180, delay: Math.min(total, 5) * 18, easing: 'ease-out' });
+        }
         row.element.hidden = !visible;
         if (visible) total++;
       }
@@ -81,10 +99,17 @@ const plural = es ? 'resultados' : 'results';
         active.setAttribute('aria-pressed', 'false');
         active = button;
         active.setAttribute('aria-pressed', 'true');
-        render();
+        update();
       });
     }
-    search?.addEventListener('input', render);
+    search?.addEventListener('input', update);
+    search?.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        search.value = '';
+        buttons[0].click();
+      }
+    });
     if (tools) tools.hidden = false;
     render();
   }
@@ -101,6 +126,7 @@ const plural = es ? 'resultados' : 'results';
     margin-bottom: 1.1rem;
   }
 
+  .archive-search:focus-within { outline: 2px solid var(--site-accent); outline-offset: 3px; }
   .archive-search {
     grid-column: 1 / -1;
     display: grid;

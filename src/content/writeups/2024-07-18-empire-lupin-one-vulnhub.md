@@ -5,7 +5,7 @@ description: "Fuzzing de prefijos inusuales, clave SSH en base58 y Python librar
 excerpt: "robots.txt → fuzzing de rutas ~/. → clave SSH en base58 → crack de passphrase → sudo python con módulo escribible → arsene."
 platform: "VulnHub"
 difficulty: "Medium"
-image: "/images/vulnhub.svg"
+image: "/images/press/empire-lupin-one-vulnhub.webp"
 tags:
   - "Fuzzing"
   - "base58"

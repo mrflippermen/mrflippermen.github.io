@@ -5,7 +5,7 @@ description: "RE del cifrado propietario de un drone PX4 (AES-256-GCM + PBKDF2 c
 excerpt: "Un quadcopter que no volvió: reversear el esquema PX4DMENC con Ghidra y GDB, reimplementar el KDF, descifrar los logs, seguir el MAV_CMD_INJECT_FAILURE y aterrizar el impacto en Knightsbridge."
 platform: "HTB"
 difficulty: "Hard"
-image: "/images/blog/holmes-s07.svg"
+image: "/images/press/holmes2026-s07-iron-feather.webp"
 tags:
   - "DFIR"
   - "Reverse Engineering"

@@ -21,7 +21,7 @@ import SkillsMatrix         from '../../components/about/SkillsMatrix.astro';
 import CertificationsShowcase from '../../components/about/CertificationsShowcase.astro';
 ---
 
-<BaseLayout title={`Esteban Jimenez | ${t('nav.about')}`}>
+<BaseLayout description={es ? 'Esteban Jiménez, especialista en seguridad de aplicaciones en Quito. Experiencia en banca, telecomunicaciones y docencia en la UDLA.' : 'Esteban Jiménez, application security specialist in Quito with experience in banking, telecommunications and teaching at UDLA.'} title={`Esteban Jiménez | ${t('nav.about')}`}>
   <div class="cv-container">
 
     <!-- ── Profile Dossier ── -->
@@ -41,16 +41,25 @@ import CertificationsShowcase from '../../components/about/CertificationsShowcas
 
       <div class="timeline-list">
 
-        <!-- Telefónica — CURRENT POSITION -->
-        <div class="timeline-item current">
+        <div class="timeline-item">
+          <span class="period">{es ? 'jul — dic 2026' : 'Jul — Dec 2026'}</span>
+          <h3>{es ? 'Analista de Ciberseguridad' : 'Cybersecurity Analyst'}</h3>
+          <span class="institution">Libélula Soft</span>
+          <p>{es
+            ? 'Fui la primera persona dedicada a seguridad. Integré revisiones de AppSec en Azure DevOps y puse en marcha el programa Security Champions. Cada mes revisaba APIs y flujos bancarios con los equipos de desarrollo y verificaba las correcciones.'
+            : 'As the first dedicated security hire, I integrated AppSec reviews into Azure DevOps and launched the Security Champions program. Each month I reviewed APIs and banking workflows with developers and verified fixes.'
+          }</p>
+        </div>
+
+        <div class="timeline-item">
           <span class="period">
-            {es ? 'feb 2026' : 'Feb 2026'} — <span class="live-badge"><Icon name="circle" /> {es ? 'EN CURSO' : 'ACTIVE'}</span>
+            {es ? 'feb — jul 2026' : 'Feb — Jul 2026'}
           </span>
           <h3>Red Team Intern</h3>
           <span class="institution">Telefónica Ecuador <span class="institution-note">· Otecel S.A.</span></span>
           <p>{es
-            ? 'Orquesto evaluaciones ofensivas autorizadas sobre infraestructura corporativa: auditorías CIS Benchmark, API Security Testing y certificación de imágenes Docker en producción. Cada hallazgo reduce directamente la superficie de ataque del entorno.'
-            : 'Orchestrate authorized offensive assessments across corporate infrastructure: CIS Benchmark audits, API security testing, and Docker image certification in production. Every finding directly reduces the attack surface.'
+            ? 'Coordiné evaluaciones ofensivas autorizadas sobre infraestructura corporativa: auditorías CIS Benchmark, API Security Testing y certificación de imágenes Docker en producción. Cada hallazgo reduce directamente la superficie de ataque del entorno.'
+            : 'Coordinated authorized offensive assessments across corporate infrastructure: CIS Benchmark audits, API security testing, and Docker image certification in production. Every finding directly reduces the attack surface.'
           }</p>
         </div>
 
@@ -59,8 +68,8 @@ import CertificationsShowcase from '../../components/about/CertificationsShowcas
           <h3>{es ? 'CTF Player & Capitán' : 'CTF Player & Captain'}</h3>
           <span class="institution">Hack The Box · CyberFlippers · UDLA-Cyber</span>
           <p>{es
-            ? 'Lidero la escena competitiva de Ecuador como #1 nacional y Top 50 global (pico #36), rango Grandmaster (Lvl 91). Completé las 6 Fortalezas y múltiples Pro Labs — Reversing, Forense y Pwn. Capitán de CyberFlippers (selección nacional) y UDLA-Cyber. Preseleccionado para LACC en Forense Digital.'
-            : 'Lead Ecuador\'s competitive scene as #1 nationally and Top 50 worldwide (peak #36), Grandmaster rank (Lvl 91). Completed all 6 Fortresses and multiple Pro Labs — Reversing, Forensics, and Pwn. Captain of CyberFlippers (national team) and UDLA-Cyber. Pre-selected for LACC in Digital Forensics.'
+            ? 'Lidero la escena competitiva de Ecuador como #1 nacional y Top 19 mundial (diciembre de 2026), rango Grandmaster (Lvl 91). Completé las 6 Fortalezas y múltiples Pro Labs — Reversing, Forense y Pwn. Capitán de CyberFlippers (selección nacional) y UDLA-Cyber. Preseleccionado para LACC en Forense Digital.'
+            : 'Lead Ecuador\'s competitive scene as #1 nationally and Top 19 worldwide (December 2026), Grandmaster rank (Lvl 91). Completed all 6 Fortresses and multiple Pro Labs — Reversing, Forensics, and Pwn. Captain of CyberFlippers (national team) and UDLA-Cyber. Pre-selected for LACC in Digital Forensics.'
           }</p>
         </div>
 
@@ -69,8 +78,8 @@ import CertificationsShowcase from '../../components/about/CertificationsShowcas
           <h3>{es ? 'Ayudante de Cátedra · Ciberseguridad' : 'Teaching Assistant · Cybersecurity'}</h3>
           <span class="institution">{es ? 'Universidad de Las Américas (UDLA)' : 'Universidad de Las Américas (UDLA)'}</span>
           <p>{es
-            ? 'Instruyo a la próxima generación de operadores de seguridad. Diseño y superviso laboratorios de explotación y defensa, llevando tácticas ofensivas del mundo real al aula.'
-            : 'Train the next generation of security operators. Design and supervise exploitation and defense labs, bringing real-world offensive tactics into the classroom.'
+            ? 'Acompaño a estudiantes de la UDLA en sus primeros retos CTF. Diseño y superviso laboratorios de explotación y defensa, llevando tácticas ofensivas del mundo real al aula.'
+            : 'I mentor UDLA students through their first CTF challenges. Design and supervise exploitation and defense labs, bringing real-world offensive tactics into the classroom.'
           }</p>
         </div>
 
@@ -82,6 +91,13 @@ import CertificationsShowcase from '../../components/about/CertificationsShowcas
             ? 'Ejecuto divulgación coordinada de vulnerabilidades web críticas: XSS, CORS misconfigurations, SSRF e inyecciones. Empleo análisis manual con Burp Suite contra vectores del OWASP Top 10, priorizando impacto técnico sobre volumen de reportes.'
             : 'Execute coordinated disclosure of critical web vulnerabilities: XSS, CORS misconfigurations, SSRF, and injections. Manual analysis with Burp Suite against OWASP Top 10 vectors, prioritizing technical impact over report volume.'
           }</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="period">2023 — {es ? 'Presente' : 'Present'}</span>
+          <h3>{es ? 'Fundador y pentester' : 'Founder and pentester'}</h3>
+          <span class="institution">FORTISEC</span>
+          <p>{es ? 'Realizo auditorías independientes de infraestructura web y redes. Desarrollo herramientas de análisis como BloodHound-Parser.' : 'I conduct independent web infrastructure and network audits and build analysis tools such as BloodHound-Parser.'}</p>
         </div>
 
         <div class="timeline-item">

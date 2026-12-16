@@ -5,7 +5,7 @@ description: "Reversing de un JAR de Java: decompilación y recuperación de la 
 excerpt: "Decompilar el .jar (jd-gui/CFR) → reconstruir el algoritmo de validación → flag."
 platform: "CTF"
 difficulty: "Easy"
-image: "/images/ctf.svg"
+image: "/images/press/hackrocks-dragon-jar.webp"
 tags:
   - "Reversing"
   - "Java"

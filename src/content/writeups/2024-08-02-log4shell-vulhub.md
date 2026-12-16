@@ -5,7 +5,7 @@ description: "Explotación de Log4Shell vía JNDI/LDAP con JNDIExploit hasta RCE
 excerpt: "Endpoint /hello vulnerable a Log4Shell (CVE-2021-44228) → servidor LDAP malicioso → JNDI lookup → RCE."
 platform: "VulnHub"
 difficulty: "Easy"
-image: "/images/vulnhub.svg"
+image: "/images/press/log4shell-vulhub.webp"
 tags:
   - "Log4Shell"
   - "CVE-2021-44228"

@@ -74,6 +74,22 @@ const {
       type={type}
     />
 
+    <style is:global>
+      @media (prefers-reduced-motion: no-preference) {
+        @keyframes flipper-print {
+          from { clip-path: inset(0 100% 0 0); opacity: .45; }
+          to { clip-path: inset(0); opacity: 1; }
+        }
+        .map-print, .guide-print, .report-cover img {
+          animation: flipper-print .48s cubic-bezier(.22,.85,.35,1);
+        }
+        .archive-art { animation: print-register .52s ease-out; }
+        @keyframes print-register {
+          from { translate: 12px 0; opacity: .35; }
+          to { translate: 0 0; opacity: 1; }
+        }
+      }
+    </style>
   </head>
 
   <body>

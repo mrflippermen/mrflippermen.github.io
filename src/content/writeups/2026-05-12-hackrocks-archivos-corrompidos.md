@@ -5,7 +5,7 @@ description: "Reto crypto/forense: reparar cabeceras de archivo corruptas y desc
 excerpt: "Reparar magic bytes → recuperar el contenedor → descifrado del payload."
 platform: "CTF"
 difficulty: "Hard"
-image: "/images/ctf.svg"
+image: "/images/press/hackrocks-archivos-corrompidos.webp"
 tags:
   - "Crypto"
   - "Forense"

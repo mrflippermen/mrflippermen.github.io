@@ -5,7 +5,7 @@ description: "Forense de un servidor XMPP/Prosody vivo (MurkNet): del certificad
 excerpt: "Susurro a susurro: cada eslabón entrega la clave del siguiente. Cert TLS → canales → email en metadatos → password en #infra → pubsub cifrado → decryptor archivado en la Wayback → wallet XMR y el objetivo DIOGENES."
 platform: "HTB"
 difficulty: "Medium"
-image: "/images/blog/holmes-s03.svg"
+image: "/images/press/holmes2026-s03-whisper-chain.webp"
 tags:
   - "DFIR"
   - "XMPP"

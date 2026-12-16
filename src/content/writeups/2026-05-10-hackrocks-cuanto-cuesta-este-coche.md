@@ -5,7 +5,7 @@ description: "Reto forense: extracción de metadatos EXIF y OSINT sobre una imag
 excerpt: "Metadatos EXIF + geolocalización de la imagen → identificar el modelo y su precio."
 platform: "CTF"
 difficulty: "Easy"
-image: "/images/ctf.svg"
+image: "/images/press/hackrocks-cuanto-cuesta-este-coche.webp"
 tags:
   - "Forense"
   - "EXIF"
