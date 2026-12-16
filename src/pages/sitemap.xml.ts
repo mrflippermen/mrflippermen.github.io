@@ -10,7 +10,7 @@ const COLLECTIONS = ['writeups', 'certs', 'wiki'] as const;
 
 export const GET: APIRoute = async ({ site }) => {
   const origin = (site?.toString() ?? 'https://mrflippermen.github.io/').replace(/\/$/, '');
-  const today = new Date().toISOString().slice(0, 10);
+
 
   const paths = new Set<string>();
   for (const lang of LOCALES) {
@@ -24,7 +24,7 @@ export const GET: APIRoute = async ({ site }) => {
 
   const urls = [...paths]
     .sort()
-    .map((p) => `  <url><loc>${origin}${p}</loc><lastmod>${today}</lastmod></url>`)
+    .map((p) => `  <url><loc>${origin}${p.endsWith('/') ? p : p + '/'}</loc></url>`)
     .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

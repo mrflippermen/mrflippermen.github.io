@@ -66,4 +66,11 @@ const alternates = [
 <!-- Additional SEO -->
 <meta name="robots" content="index, follow" />
 <meta name="language" content={langNames[currentLang]} />
-<meta name="revisit-after" content="7 days" />
+<meta property="og:locale" content={currentLang === 'es' ? 'es_EC' : 'en_US'} />
+<script type="application/ld+json" is:inline set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': type === 'article' ? 'TechArticle' : 'WebPage',
+  name: title, headline: title, description,
+  url: canonicalURL.href, image: imageURL.href,
+  author: { '@type': 'Person', name: 'Esteban Jiménez', url: new URL('/' + currentLang + '/about/', Astro.site).href }
+}).replace(/</g, '\\u003c')} />

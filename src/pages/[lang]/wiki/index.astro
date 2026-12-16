@@ -42,7 +42,7 @@ const options = Object.entries(categories)
         const category = data.category ?? 'Other';
         return (
           <article class="wiki-row" data-filter-item data-filter-group={category}
-            data-filter-text={`${data.title} ${categories[category]}`}>
+            data-filter-text={`${data.title} ${categories[category]} ${data.description ?? ""} ${slug}`}>
             <span class="wiki-topic">{categories[category]}</span>
             <div class="wiki-copy">
               <h2><a href={`/${lang}/wiki/${slug}/`}>{data.title}</a></h2>
