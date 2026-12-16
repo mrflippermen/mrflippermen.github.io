@@ -1,4 +1,5 @@
 ---
+image: "/images/press/htb-fortress-synacktiv.webp"
 title: "HTB Fortress — Pwned by Synacktiv"
 date: 2025-03-07
 description: "Completion del Synacktiv Fortress en HackTheBox. Entorno diseñado por una de las consultoras de seguridad ofensiva más reconocidas de Europa. Rarity: 0.04% de usuarios."
