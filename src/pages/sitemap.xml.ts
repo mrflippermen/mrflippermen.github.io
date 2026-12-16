@@ -5,7 +5,7 @@ import { getCollection } from 'astro:content';
 // so we enumerate the real routes (both locales) by hand. Keep in sync with
 // src/pages/[lang]/** — only routes that actually render belong here.
 const LOCALES = ['es', 'en'] as const;
-const STATIC_PATHS = ['', 'about', 'contact', 'cyberflipper', 'osint', 'certs', 'wiki', 'writeups'];
+const STATIC_PATHS = ['', 'about', 'contact', 'cyberflipper', 'certs', 'wiki', 'writeups'];
 const COLLECTIONS = ['writeups', 'certs', 'wiki'] as const;
 
 export const GET: APIRoute = async ({ site }) => {
