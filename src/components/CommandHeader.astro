@@ -12,7 +12,6 @@ const links = [
   { path: 'wiki', label: 'Wiki' },
   { path: 'certs', label: es ? 'Credenciales' : 'Credentials' },
   { path: 'cyberflipper', label: 'CyberFlippers' },
-  { path: 'osint', label: 'OSINT' },
   { path: 'contact', label: es ? 'Contacto' : 'Contact' },
 ];
 ---
@@ -20,7 +19,7 @@ const links = [
 <header class="command-header">
   <nav class="tactical-nav" aria-label={es ? 'Navegación principal' : 'Main navigation'}>
     <a href={`/${lang}/`} class="brand-logo" aria-current={!section ? 'page' : undefined}>
-      <span class="brand-mark" aria-hidden="true">&gt;_</span> FLIPPERMEN
+      <img class="brand-mark" src="/favicon.png" width="36" height="36" alt="" /> FLIPPERMEN
     </a>
 
     <div class="nav-links" id="site-navigation">
@@ -108,14 +107,9 @@ const links = [
   }
 
   .brand-mark {
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 1.8rem;
-    color: var(--nav-accent);
-    border: 1px solid var(--nav-border);
-    letter-spacing: -.09em;
-    padding-right: .12rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 25%;
   }
 
   .brand-logo:hover, .nav-link:hover, .language-link:hover {
