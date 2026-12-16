@@ -1,3 +1,4 @@
+import { buildImages } from './scripts/images.mjs';
 import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
@@ -8,7 +9,7 @@ export default defineConfig({
 
     // Sitemap disabled — @astrojs/sitemap crashes with i18n routing in this version.
     // Re-enable after upgrading: npm update @astrojs/sitemap
-    integrations: [],
+    integrations: [{ name: 'responsive-art', hooks: { 'astro:build:done': buildImages } }],
 
     i18n: {
         defaultLocale: "es",

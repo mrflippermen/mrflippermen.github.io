@@ -41,7 +41,7 @@ const dateFormat = new Intl.DateTimeFormat(es ? 'es-EC' : 'en-GB', {
       <div class="credential-grid">
         {entries.map(({ slug, data }) => (
           <article class:list={['credential', { 'has-art': data.image }]}>
-            {data.image && <img src={data.image} alt="" loading="lazy" decoding="async" />}
+            {data.image && <img class:list={{ 'fortress-art': data.category === 'Fortress' }} src={data.image} data-widths="160 320 480 760" sizes="(max-width: 35rem) 23vw, (max-width: 56rem) 45vw, 380px" alt="" loading="lazy" decoding="async" />}
             <div class="credential-copy">
               <div class="credential-meta">
                 <span>{data.platform}</span>
@@ -112,7 +112,7 @@ const dateFormat = new Intl.DateTimeFormat(es ? 'es-EC' : 'en-GB', {
     border-bottom: 1px solid var(--site-line);
   }
 
-  .credential img[src*="htb-fortress-"] { background: #090807; padding: 0; aspect-ratio: 5 / 3; }
+  .credential img.fortress-art { background: #090807; padding: 0; aspect-ratio: 5 / 3; }
   .credential-copy { padding: .74rem; }
   .credential-meta, .credential-tags { display: flex; flex-wrap: wrap; gap: .22rem .6rem; color: var(--site-muted); font: .69rem/1.4 var(--font-mono); }
   .credential-meta span { color: var(--site-accent); }
