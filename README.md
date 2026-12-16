@@ -4,7 +4,7 @@
 
 <a href="https://mrflippermen.github.io/es/about/#profile-results"><img src="public/images/emblems/flippermen-top19.webp" width="200" alt="FLIPPERMEN · Top 19 mundial en Hack The Box, diciembre de 2026"></a>
 
-Soy Esteban Jiménez, capitán de CyberFlippers en Quito, Ecuador. Me especializo en **Red Team, Active Directory y seguridad de aplicaciones web y APIs**. En Telefónica Ecuador trabajé con 264 casos de prueba de APIs REST y SOAP. En Libélula Soft puse en marcha la función interna de Red Team e integré revisiones de seguridad en Azure DevOps.
+Soy Esteban Jiménez, capitán de CyberFlippers en Quito, Ecuador. Me especializo en **Red Team, Active Directory y pentesting de aplicaciones web y APIs**. He trabajado en seguridad para los sectores bancario y de telecomunicaciones.
 
 En la UDLA diseño laboratorios CTF. Aquí publico notas de competición, referencias técnicas y experiencias de formación. Mi trabajo en Blue Team aporta la perspectiva de quienes investigan y corrigen los incidentes.
 
