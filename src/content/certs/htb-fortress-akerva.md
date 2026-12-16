@@ -1,4 +1,5 @@
 ---
+image: "/images/press/htb-fortress-akerva.webp"
 title: "HTB Fortress — Respected by Akerva"
 date: 2025-03-16
 description: "Completion del Akerva Fortress en HackTheBox. Diseñado por la firma francesa de ciberseguridad Akerva, el entorno simula una red corporativa real con múltiples vectores de entrada. Rarity: 0.17% de usuarios."
