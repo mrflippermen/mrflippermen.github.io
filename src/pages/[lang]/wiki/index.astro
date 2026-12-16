@@ -1,4 +1,5 @@
 ---
+import { wikiArt } from '../../../components/wikiArt';
 import { getCollection } from 'astro:content';
 import ArchiveFilter from '../../../components/ArchiveFilter.astro';
 import ArchiveLayout from '../../../layouts/ArchiveLayout.astro';
@@ -48,7 +49,7 @@ const options = Object.entries(categories)
               <h2><a href={`/${lang}/wiki/${slug}/`}>{data.title}</a></h2>
               {data.description && <p>{data.description}</p>}
             </div>
-            <span class="wiki-open" aria-hidden="true">↗</span>
+            <img class="wiki-print" src={wikiArt(slug, data.image)} width="84" height="76" alt="" loading="lazy" decoding="async" />
           </article>
         );
       })}
@@ -80,7 +81,11 @@ const options = Object.entries(categories)
   .wiki-copy a::after { content: ''; position: absolute; inset: 0; }
   .wiki-copy a:focus-visible { outline: none; }
   .wiki-copy a:focus-visible::after { outline: 2px solid var(--site-accent); outline-offset: -1px; }
-  .wiki-open { color: var(--site-accent); font: .95rem/1 var(--font-mono); }
+  .wiki-print { align-self: center; width: clamp(3.4rem, 8vw, 5.25rem); height: auto; aspect-ratio: 1; object-fit: cover; }
+  @media (prefers-reduced-motion: no-preference) {
+    .wiki-print { transition: transform .24s cubic-bezier(.2,.8,.3,1.35); }
+    .wiki-row:is(:hover, :focus-within) .wiki-print { transform: rotate(4deg) scale(1.06); }
+  }
   @media (max-width: 37rem) {
     .wiki-row { grid-template-columns: minmax(0, 1fr) auto; }
     .wiki-topic { grid-column: 1 / -1; }
