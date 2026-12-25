@@ -1,4 +1,5 @@
 ---
+import { wikiArt } from '../../../components/wikiArt';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getLangFromUrl } from '../../../i18n/utils';
@@ -12,16 +13,18 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
+const art = wikiArt(entry.slug, entry.data.image);
 const { Content } = await entry.render();
 const lang = getLangFromUrl(Astro.url);
 ---
 
-<BaseLayout type="article" description={entry.data.description || entry.data.title} image="/images/press/wiki.webp" title={`${entry.data.title} | Wiki`}>
+<BaseLayout type="article" description={entry.data.description || entry.data.title} image={art} title={`${entry.data.title} | Wiki`}>
   <article class="wiki-article">
     <header class="article-header">
       <div class="breadcrumb">
         <a href={`/${lang}/wiki`}>← {lang === 'es' ? 'VOLVER A WIKI' : 'BACK TO WIKI'}</a>
       </div>
+      <img class="guide-print" src={art} alt="" width="228" height="200" fetchpriority="high" />
       <h1>{entry.data.title}</h1>
       <p class="description">{entry.data.description}</p>
     </header>
@@ -41,7 +44,8 @@ const lang = getLangFromUrl(Astro.url);
     color: var(--text-primary);
   }
 
-  .article-header {
+  .guide-print { float: right; width: min(30%, 14rem); height: auto; aspect-ratio: 1.14; object-fit: contain; margin: 0 0 1rem 1rem; }
+  .article-header { display: flow-root;
     margin-bottom: 3rem;
     border-bottom: 2px solid var(--border-color);
     padding-bottom: 2rem;

@@ -64,13 +64,23 @@ const alternates = [
 ))}
 
 <!-- Additional SEO -->
-<meta name="robots" content="index, follow" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="language" content={langNames[currentLang]} />
 <meta property="og:locale" content={currentLang === 'es' ? 'es_EC' : 'en_US'} />
 <script type="application/ld+json" is:inline set:html={JSON.stringify({
   '@context': 'https://schema.org',
   '@type': type === 'article' ? 'TechArticle' : 'WebPage',
+  isPartOf: { '@type': 'WebSite', name: 'FLIPPERMEN', url: new URL('/', canonicalURL).href },
   name: title, headline: title, description,
   url: canonicalURL.href, image: imageURL.href,
+  ...(type === 'article' && ['wiki', 'writeups'].includes(segments[2]) ? {
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalURL.href, breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: ['FLIPPERMEN', segments[2] === 'wiki' ? 'Wiki' : 'Writeups', title].map((name, i) => ({
+        '@type': 'ListItem', position: i + 1, name,
+        item: new URL(segments.slice(0, i + 2).join('/') + '/', canonicalURL).href
+      }))
+    } }
+  } : {}),
   author: { '@type': 'Person', name: 'Esteban Jiménez', url: new URL('/' + currentLang + '/about/', Astro.site).href }
 }).replace(/</g, '\\u003c')} />
