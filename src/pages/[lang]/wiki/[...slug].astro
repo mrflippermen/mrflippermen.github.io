@@ -16,7 +16,7 @@ const { Content } = await entry.render();
 const lang = getLangFromUrl(Astro.url);
 ---
 
-<BaseLayout image="/images/press/wiki.webp" title={`${entry.data.title} | Wiki`}>
+<BaseLayout type="article" description={entry.data.description || entry.data.title} image="/images/press/wiki.webp" title={`${entry.data.title} | Wiki`}>
   <article class="wiki-article">
     <header class="article-header">
       <div class="breadcrumb">

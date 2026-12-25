@@ -32,7 +32,7 @@ const platforms = [...new Set(writeups.map(({ data }) => data.platform ?? 'Other
       {writeups.map(({ slug, data }) => {
         const platform = data.platform ?? 'Other';
         const difficulty = data.difficulty && (es ? difficulties[data.difficulty] : data.difficulty);
-        const filterText = [data.title, platform, platformName(platform), data.difficulty, difficulty, ...data.tags].join(' ');
+        const filterText = [data.title, data.excerpt, data.description, slug, platform, platformName(platform), data.difficulty, difficulty, ...data.tags].join(' ');
         return (
           <article class="writeup-row" data-filter-item data-filter-group={platform}
             data-filter-text={filterText} data-filter-tags={data.tags.join(' ')}>
