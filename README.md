@@ -2,7 +2,7 @@
 
 [Español](https://mrflippermen.github.io/es/) · [English](https://mrflippermen.github.io/en/) · [Perfil](https://mrflippermen.github.io/es/about/) · [CyberFlippers](https://mrflippermen.github.io/es/cyberflipper/) · [Contacto](https://mrflippermen.github.io/es/contact/)
 
-<a href="https://mrflippermen.github.io/es/about/#profile-results"><img src="public/images/emblems/flippermen-top19.webp" width="200" alt="FLIPPERMEN · Top 19 mundial en Hack The Box, diciembre de 2026"></a>
+<a href="https://mrflippermen.github.io/es/about/#profile-results"><img src="public/images/emblems/flippermen-top13.webp" width="200" alt="FLIPPERMEN · Top 13 mundial en Hack The Box, diciembre de 2026"></a>
 
 Soy Esteban Jiménez, capitán de CyberFlippers en Quito, Ecuador. Me especializo en **Red Team, Active Directory y pentesting de aplicaciones web y APIs**. He trabajado en seguridad para los sectores bancario y de telecomunicaciones.
 
@@ -19,7 +19,7 @@ En la UDLA diseño laboratorios CTF. Aquí publico notas de competición, refere
 <a href="https://mrflippermen.github.io/es/certs/htb-fortress-jet/"><img src="public/images/emblems/jet.webp" width="78" alt="Jet" title="Jet"></a>
 <a href="https://mrflippermen.github.io/es/certs/htb-fortress-synacktiv/"><img src="public/images/emblems/synacktiv.webp" width="78" alt="Synacktiv" title="Synacktiv"></a>
 
-Completé las seis Fortresses y seis [Pro Labs](https://mrflippermen.github.io/es/certs/#pro-labs). Los emblemas son ilustraciones propias de FLIPPERMEN. El Top 19 corresponde a diciembre de 2026. Mi formación para CAPE sigue en curso.
+Completé las seis Fortresses y seis [Pro Labs](https://mrflippermen.github.io/es/certs/#pro-labs). Los emblemas son ilustraciones propias de FLIPPERMEN. En diciembre de 2026 alcancé mi mejor posición en Hack The Box, el puesto 13 mundial. Mi formación para CAPE sigue en curso.
 
 ## Explorar el archivo
 
