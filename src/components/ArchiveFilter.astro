@@ -39,6 +39,7 @@ const plural = es ? 'resultados' : 'results';
   </div>
   <p class="filter-empty" data-filter-empty hidden>
     {es ? 'Sin resultados. Prueba otra búsqueda o elige otro filtro.' : 'No results. Try a different search or choose another filter.'}
+    <button type="button" data-clear>{es ? 'Limpiar filtros' : 'Clear filters'}</button>
   </p>
   <slot />
 </div>
@@ -102,6 +103,11 @@ const plural = es ? 'resultados' : 'results';
         update();
       });
     }
+    root.querySelector('[data-clear]')?.addEventListener('click', () => {
+      if (search) search.value = '';
+      buttons[0].click();
+      (search ?? buttons[0]).focus();
+    });
     search?.addEventListener('input', update);
     search?.addEventListener('keydown', event => {
       if (event.key === 'Escape') {
@@ -116,6 +122,7 @@ const plural = es ? 'resultados' : 'results';
 </script>
 
 <style>
+  [data-clear] { padding: .7rem; background: transparent; color: var(--site-accent); cursor: pointer; font: inherit; border: 0; text-decoration: underline; }
   .archive-filter :global([hidden]) { display: none !important; }
 
   .filter-tools {

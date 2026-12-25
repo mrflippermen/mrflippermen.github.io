@@ -57,3 +57,30 @@ MIT © 2026 mrflippermen
 Durante `npm run build`, [la integración de imágenes](scripts/images.mjs) genera variantes WebP para las imágenes con `data-widths` y `sizes`. Por ejemplo, una miniatura de 84 píxeles puede usar `data-widths="84 168" sizes="84px"`. Los originales siguen disponibles para compartir y descargar. El servidor de desarrollo usa los originales.
 
 Ejecuta `node scripts/check-images.mjs` después de compilar para verificar cada ancho declarado. Usa `npm run preview` para evaluar la descarga de las variantes de producción.
+
+## Publicar en el [blog](https://mrflippermen.github.io/es/blog/)
+
+Crea un archivo en `src/content/blog/es/mi-estudio.md`. Para añadir la traducción, usa el mismo nombre en `src/content/blog/en/`. Si falta una traducción, ambas rutas muestran el original con su idioma indicado. La portada del blog ordena los artículos por fecha y genera los filtros según el contenido.
+
+```md
+---
+title: "Título del estudio"
+description: "Pregunta que responde y alcance del artículo."
+date: 2026-12-25
+category: estudio
+tags: [calidad, documentación]
+draft: true
+---
+
+## Pregunta y alcance
+
+## Método y condiciones de la prueba
+
+## Resultados y evidencias anonimizadas
+
+## Límites y conclusiones
+```
+
+Usa `estudio`, `prueba` o `guia` en la categoría. Cambia a `draft: false` para publicar. La fecha sirve para ordenar, no para programar. El repositorio es público, incluso los borradores son visibles en GitHub. Mantén fuera del repositorio informes privados, datos identificativos y material sin permiso de divulgación.
+
+Ejecuta `npm ci` y `npm run build` para comprobar las páginas, enlaces internos e imágenes. Usa `npm run preview` para revisar la versión compilada.

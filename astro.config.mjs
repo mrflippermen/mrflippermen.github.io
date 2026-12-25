@@ -21,6 +21,14 @@ export default defineConfig({
     },
 
     markdown: {
+        // Article layouts supply the page title. Keep Markdown headings below it.
+        remarkPlugins: [() => (tree) => {
+            if (tree.children.some(node => node.type === 'heading' && node.depth === 1)) {
+                for (const node of tree.children) {
+                    if (node.type === 'heading') node.depth = Math.min(6, node.depth + 1);
+                }
+            }
+        }],
         shikiConfig: {
             theme: 'github-dark',
             wrap: true,
