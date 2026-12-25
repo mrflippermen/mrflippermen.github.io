@@ -1,4 +1,5 @@
 ---
+image: "/images/press/htb-fortress-context.webp"
 title: "HTB Fortress — Respected by Context"
 date: 2025-03-31
 description: "Completion del Context Fortress en HackTheBox. Diseñado por Context Information Security, firma especializada en investigación de vulnerabilidades y red teaming. Rarity: 0.07% de usuarios."
