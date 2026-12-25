@@ -1,6 +1,6 @@
-# FLIPPERMEN — Cyber Operations Portfolio
+# FLIPPERMEN — Cybersecurity Research & Engineering Portfolio
 
-Offensive security portfolio documenting Red Team operations, Active Directory exploitation, CTF campaigns, certifications, and technical research. Dark terminal aesthetic, bilingual (ES/EN), deployed as static site.
+Bilingual (ES/EN) cybersecurity portfolio documenting authorized research, technical education, security engineering, certifications and competitive learning. Built as a static website with a terminal-inspired visual identity.
 
 ## Tech Stack
 
@@ -20,7 +20,7 @@ Offensive security portfolio documenting Red Team operations, Active Directory e
 ### Commands
 
 ```bash
-npm install          # Install dependencies
+npm ci               # Reproducible dependency installation
 npm run dev          # Dev server → http://localhost:4321
 npm run build        # Static build to /dist
 npm run preview      # Preview production build locally
@@ -143,3 +143,28 @@ Spanish default: `/es/` — English: `/en/` — Root redirects to `/es/`.
 ---
 
 MIT © 2026 mrflippermen
+
+## Editorial and release standards
+
+- Publish only material authorized for public disclosure. Do not publish private assessment evidence, credentials, exam material, or third-party personal information.
+- Use sources with dates and clearly distinguish verified achievements from plans or historical snapshots.
+- Maintain equivalent navigation and metadata across Spanish and English.
+- Run the production build, verify internal links, keyboard navigation, responsive layout and sitemap generation before merging.
+- Treat new content and dependency changes as reviewed pull requests; retain required attribution and licensing.
+
+The live site and this branch may differ until review and deployment are complete.
+
+## Release checklist
+
+| Quality gate | Evidence |
+| --- | --- |
+| Build | Successful production build from the lockfile |
+| Internationalization | Spanish and English routes checked |
+| Accessibility | Keyboard navigation, focus visibility, reduced motion |
+| SEO | Canonical URLs, actual sitemap and robots consistency |
+| Content | Source links, dates, verified claims and publication permission |
+| Performance | Record measured results, not invented metrics |
+
+## Editorial architecture
+
+Research articles should include a summary, scope, sources, limitations and publication date. Separate educational demonstrations from real-world assessments; never expose private evidence. Maintain equivalent summaries across locales. Drafts remain drafts until review.
