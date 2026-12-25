@@ -59,7 +59,19 @@ const wiki = defineCollection({
     }).strict(),
 });
 
+const blog = defineCollection({
+    schema: z.object({
+        title: z.string().min(1),
+        description: z.string().min(1),
+        date: z.coerce.date(),
+        category: z.enum(['estudio', 'prueba', 'guia']),
+        tags: z.array(z.string()).default([]),
+        draft: z.boolean().default(true),
+    }).strict(),
+});
+
 export const collections = {
+    blog,
     writeups,
     certs,
     guides,

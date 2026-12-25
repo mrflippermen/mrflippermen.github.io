@@ -2,7 +2,7 @@
 
 [Español](https://mrflippermen.github.io/es/) · [English](https://mrflippermen.github.io/en/) · [Perfil](https://mrflippermen.github.io/es/about/) · [CyberFlippers](https://mrflippermen.github.io/es/cyberflipper/) · [Contacto](https://mrflippermen.github.io/es/contact/)
 
-<a href="https://mrflippermen.github.io/es/about/#profile-results"><img src="public/images/emblems/flippermen-top19.webp" width="200" alt="FLIPPERMEN · Top 19 mundial en Hack The Box, diciembre de 2026"></a>
+<a href="https://mrflippermen.github.io/es/about/#profile-results"><img src="public/images/emblems/flippermen-top13.webp" width="200" alt="FLIPPERMEN · Top 13 mundial en Hack The Box, diciembre de 2026"></a>
 
 Soy Esteban Jiménez, capitán de CyberFlippers en Quito, Ecuador. Me especializo en **Red Team, Active Directory y pentesting de aplicaciones web y APIs**. He trabajado en seguridad para los sectores bancario y de telecomunicaciones.
 
@@ -19,7 +19,7 @@ En la UDLA diseño laboratorios CTF. Aquí publico notas de competición, refere
 <a href="https://mrflippermen.github.io/es/certs/htb-fortress-jet/"><img src="public/images/emblems/jet.webp" width="78" alt="Jet" title="Jet"></a>
 <a href="https://mrflippermen.github.io/es/certs/htb-fortress-synacktiv/"><img src="public/images/emblems/synacktiv.webp" width="78" alt="Synacktiv" title="Synacktiv"></a>
 
-Completé las seis Fortresses y seis [Pro Labs](https://mrflippermen.github.io/es/certs/#pro-labs). Los emblemas son ilustraciones propias de FLIPPERMEN. El Top 19 corresponde a diciembre de 2026. Mi formación para CAPE sigue en curso.
+Completé las seis Fortresses y seis [Pro Labs](https://mrflippermen.github.io/es/certs/#pro-labs). Los emblemas son ilustraciones propias de FLIPPERMEN. En diciembre de 2026 alcancé mi mejor posición en Hack The Box, el puesto 13 mundial. Mi formación para CAPE sigue en curso.
 
 ## Explorar el archivo
 
@@ -57,3 +57,30 @@ MIT © 2026 mrflippermen
 Durante `npm run build`, [la integración de imágenes](scripts/images.mjs) genera variantes WebP para las imágenes con `data-widths` y `sizes`. Por ejemplo, una miniatura de 84 píxeles puede usar `data-widths="84 168" sizes="84px"`. Los originales siguen disponibles para compartir y descargar. El servidor de desarrollo usa los originales.
 
 Ejecuta `node scripts/check-images.mjs` después de compilar para verificar cada ancho declarado. Usa `npm run preview` para evaluar la descarga de las variantes de producción.
+
+## Publicar en el [blog](https://mrflippermen.github.io/es/blog/)
+
+Crea un archivo en `src/content/blog/es/mi-estudio.md`. Para añadir la traducción, usa el mismo nombre en `src/content/blog/en/`. Si falta una traducción, ambas rutas muestran el original con su idioma indicado. La portada del blog ordena los artículos por fecha y genera los filtros según el contenido.
+
+```md
+---
+title: "Título del estudio"
+description: "Pregunta que responde y alcance del artículo."
+date: 2026-12-25
+category: estudio
+tags: [calidad, documentación]
+draft: true
+---
+
+## Pregunta y alcance
+
+## Método y condiciones de la prueba
+
+## Resultados y evidencias anonimizadas
+
+## Límites y conclusiones
+```
+
+Usa `estudio`, `prueba` o `guia` en la categoría. Cambia a `draft: false` para publicar. La fecha sirve para ordenar, no para programar. El repositorio es público, incluso los borradores son visibles en GitHub. Mantén fuera del repositorio informes privados, datos identificativos y material sin permiso de divulgación.
+
+Ejecuta `npm ci` y `npm run build` para comprobar las páginas, enlaces internos e imágenes. Usa `npm run preview` para revisar la versión compilada.

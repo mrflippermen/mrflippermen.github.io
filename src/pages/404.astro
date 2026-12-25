@@ -1,0 +1,31 @@
+---
+import '../styles/global.scss';
+---
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>404 · Página no encontrada | FLIPPERMEN</title>
+    <link rel="icon" href="/favicon.png" />
+  </head>
+  <body>
+    <main>
+      <img src="/images/mini-flipper.webp" alt="" width="220" height="220" data-widths="220 440" sizes="220px" />
+      <p>FLIPPERMEN / 404</p>
+      <h1>Página no encontrada</h1>
+      <a href="/es/">Inicio</a> · <a href="/es/blog/">Blog</a>
+      <section lang="en">
+        <h2>Page not found</h2>
+        <a href="/en/">Home</a> · <a href="/en/blog/">Blog</a>
+      </section>
+    </main>
+  </body>
+</html>
+<style>
+  body { display: grid; place-items: center; text-align: center; background: var(--site-bg); color: var(--site-ink); }
+  main { padding: 2rem 1rem; }
+  p { color: var(--site-berry); font: 1rem var(--font-mono); }
+  h1, h2 { font-size: clamp(1.6rem, 4vw, 2.7rem); margin-top: 1rem; }
+  a { display: inline-block; padding: .7rem; color: var(--site-accent); text-decoration: underline; }
+</style>

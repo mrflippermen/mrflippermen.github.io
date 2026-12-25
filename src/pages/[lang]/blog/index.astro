@@ -1,0 +1,44 @@
+---
+import ArchiveLayout from '../../../layouts/ArchiveLayout.astro';
+import ArchiveFilter from '../../../components/ArchiveFilter.astro';
+import { postsFor, categories } from '../../../blog';
+import { getLangFromUrl } from '../../../i18n/utils';
+
+export function getStaticPaths() {
+  return ['es', 'en'].map(lang => ({ params: { lang } }));
+}
+
+const lang = getLangFromUrl(Astro.url);
+const es = lang === 'es';
+const posts = await postsFor(lang);
+const options = Object.entries(categories).map(([id, names]) => ({
+  id, label: names[lang], count: posts.filter(item => item.post.data.category === id).length,
+})).filter(option => option.count);
+const description = es
+  ? 'Estudios y pruebas de seguridad. Qué se observó, cómo se comprobó y qué quedó por resolver.'
+  : 'Security studies and tests. What was observed, how it was verified and which questions remain open.';
+---
+
+<ArchiveLayout title="Blog" description={description} image="/images/press/blog.webp">
+  <ArchiveFilter label={es ? 'Tipo de artículo' : 'Article type'} options={options} total={posts.length}
+    placeholder={es ? 'Buscar en el blog' : 'Search the blog'}>
+    {posts.map(({ slug, post, locale, category, date, displayDate }) => (
+      <article data-filter-item data-filter-group={post.data.category}
+        data-filter-text={[category, post.data.title, post.data.description, ...post.data.tags].join(' ')}>
+        <div>{category} · <time datetime={date}>{displayDate}</time>{locale !== lang && ' · ' + locale.toUpperCase()}</div>
+        <h2 lang={locale}><a href={`/${lang}/blog/${slug}/`}>{post.data.title} <span aria-hidden="true">↗</span></a></h2>
+        <p lang={locale}>{post.data.description}</p>
+      </article>
+    ))}
+  </ArchiveFilter>
+</ArchiveLayout>
+
+<style>
+  article { padding: 1.7rem 0; border-bottom: 1px solid var(--site-line); overflow-wrap: anywhere; }
+  article div { color: var(--site-berry); font: .85rem var(--font-mono); }
+  h2 { font: italic 800 clamp(1.8rem, 3.4vw, 3rem)/1.1 var(--site-display); margin: .7rem 0; }
+  a { display: flex; align-items: center; justify-content: space-between; gap: .5rem; color: inherit; }
+  span { flex: none; }
+  a:hover, span { color: var(--site-accent); }
+  p { color: var(--site-muted); max-width: 65ch; }
+</style>

@@ -36,7 +36,7 @@ const alternates = [
 
 <!-- Primary Meta Tags -->
 <meta name="description" content={description} />
-<meta name="author" content="Esteban Jimenez - mrflippermen" />
+<meta name="author" content="Esteban Jiménez - mrflippermen" />
 <meta name="keywords" content={keywords} />
 
 <!-- Open Graph / Facebook -->
@@ -73,10 +73,10 @@ const alternates = [
   isPartOf: { '@type': 'WebSite', name: 'FLIPPERMEN', url: new URL('/', canonicalURL).href },
   name: title, headline: title, description,
   url: canonicalURL.href, image: imageURL.href,
-  ...(type === 'article' && ['wiki', 'writeups'].includes(segments[2]) ? {
+  ...(type === 'article' && ['wiki', 'writeups', 'blog'].includes(segments[2]) ? {
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalURL.href, breadcrumb: {
       '@type': 'BreadcrumbList',
-      itemListElement: ['FLIPPERMEN', segments[2] === 'wiki' ? 'Wiki' : 'Writeups', title].map((name, i) => ({
+      itemListElement: ['FLIPPERMEN', segments[2] === 'wiki' ? 'Wiki' : segments[2] === 'blog' ? 'Blog' : 'Writeups', title].map((name, i) => ({
         '@type': 'ListItem', position: i + 1, name,
         item: new URL(segments.slice(0, i + 2).join('/') + '/', canonicalURL).href
       }))
