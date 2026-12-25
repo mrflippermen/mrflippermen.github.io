@@ -1,7 +1,6 @@
 ---
 import CommandHeader from '../components/CommandHeader.astro';
 import SEOHead from '../components/SEOHead.astro';
-import { ViewTransitions } from 'astro:transitions';
 import '../styles/global.scss';
 import { getLangFromUrl } from '../i18n/utils';
 
@@ -16,7 +15,9 @@ const lang = getLangFromUrl(Astro.url);
 
 const {
   title       = "Flippermen | CyberSec",
-  description = "Red Team Operator | HTB Top 1 Ecuador | Senior Cybersecurity Researcher especializado en Active Directory, EDR Evasion y Exploit Development",
+  description = lang === 'es'
+    ? 'Portafolio de Esteban Jiménez. Investigación en ciberseguridad, CTF, análisis forense y credenciales.'
+    : 'Esteban Jiménez’s portfolio. Cybersecurity research, CTF, digital forensics and credentials.',
   image,
   type
 } = Astro.props;
@@ -28,10 +29,9 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#050505" />
+    <meta name="theme-color" content="#100e0f" />
 
-    <!-- Mark JS as available before first paint so scroll-reveal only hides content
-         when JS can bring it back. No-JS visitors and crawlers get everything visible. -->
+    <!-- Enable the collapsible mobile navigation when JavaScript is available. -->
     <script is:inline>document.documentElement.classList.add('js');</script>
 
     <!-- Content Security Policy -->
@@ -49,12 +49,12 @@ const {
     <!-- Security Headers -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-    <!-- Google Fonts — Archivo + JetBrains Mono + Share Tech Mono -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Share+Tech+Mono&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Barlow+Condensed:ital,wght@0,800;1,800&family=JetBrains+Mono:wght@400;700&family=Share+Tech+Mono&display=swap"
       crossorigin="anonymous"
     />
 
@@ -74,11 +74,10 @@ const {
       type={type}
     />
 
-    <ViewTransitions />
   </head>
 
   <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <a href="#main-content" class="skip-link">{lang === 'es' ? 'Saltar al contenido' : 'Skip to main content'}</a>
 
     <CommandHeader />
 
@@ -90,33 +89,29 @@ const {
       <div class="container">
         <p>
           &copy; {new Date().getFullYear()}
-          <span style="color: var(--red-team); font-family: var(--font-mono);">FLIPPERMEN</span>
-          &nbsp;//&nbsp; Built with Astro
+          <a class="footer-brand" href={`/${lang}/`}>FLIPPERMEN</a>
+          <span aria-hidden="true"> / </span>
+          <a href="https://github.com/mrflippermen">GitHub</a>
         </p>
       </div>
     </footer>
   </body>
 </html>
 
-<!-- IntersectionObserver — fires on every View Transitions navigation AND initial load -->
 <script>
-  function setupRevealObserver() {
-    const observer = new IntersectionObserver(
+  if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const revealObserver = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          if (!entry.target.matches(':focus-within')) entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
   }
-
-  // astro:page-load fires on initial load AND every client-side navigation
-  document.addEventListener('astro:page-load', setupRevealObserver);
 </script>
 
 <style>
@@ -124,8 +119,8 @@ const {
     position: absolute;
     top: -40px;
     left: 0;
-    background: var(--red-team);
-    color: #fff;
+    background: var(--site-accent);
+    color: var(--bg-main);
     padding: 8px 16px;
     z-index: var(--z-skip-link);
     text-decoration: none;
@@ -136,5 +131,13 @@ const {
     transition: top 0.2s;
   }
 
-  .skip-link:focus { top: 0; }
+  .skip-link:focus { top: 0; color: var(--bg-main); }
+  .footer-brand { color: var(--text-primary); }
+  body {
+    background-color: var(--site-bg);
+    background-image: radial-gradient(color-mix(in srgb, var(--site-ink) 7%, transparent) .65px, transparent .85px);
+    background-size: 4px 4px;
+    background-attachment: scroll;
+  }
+  footer a { color: var(--site-accent); }
 </style>

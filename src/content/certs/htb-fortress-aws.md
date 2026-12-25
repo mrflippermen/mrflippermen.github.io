@@ -6,7 +6,6 @@ level: "Hard"
 platform: "Hack The Box"
 category: "Fortress"
 duration: "Multi-Flag Challenge"
-image: "/images/about/ctf-blue.png"
 certId: "aws-fortress-2025"
 tags: ["HTB", "Fortress", "AWS", "Cloud Security", "IAM", "S3", "EC2 Metadata", "Role Assumption"]
 ---

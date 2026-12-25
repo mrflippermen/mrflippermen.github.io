@@ -6,7 +6,6 @@ level: "Hard"
 platform: "Hack The Box"
 category: "Fortress"
 duration: "Multi-Flag Challenge"
-image: "/images/about/ctf-blue.png"
 certId: "context-fortress-2025"
 tags: ["HTB", "Fortress", "Context", "Vulnerability Research", "Red Team", "Web", "Binary Exploitation"]
 ---

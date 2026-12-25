@@ -6,7 +6,6 @@ level: "Hard"
 platform: "Hack The Box"
 category: "Fortress"
 duration: "Multi-Flag Challenge"
-image: "/images/about/ctf-blue.png"
 certId: "synacktiv-fortress-2025"
 tags: ["HTB", "Fortress", "Synacktiv", "Red Team", "Ofensivo", "Web", "Exploit Chain"]
 ---
