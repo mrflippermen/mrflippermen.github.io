@@ -1,170 +1,53 @@
-# FLIPPERMEN — Cybersecurity Research & Engineering Portfolio
+# FLIPPERMEN · Esteban Jiménez
 
-Bilingual (ES/EN) cybersecurity portfolio documenting authorized research, technical education, security engineering, certifications and competitive learning. Built as a static website with a terminal-inspired visual identity.
+[Español](https://mrflippermen.github.io/es/) · [English](https://mrflippermen.github.io/en/) · [Perfil](https://mrflippermen.github.io/es/about/) · [CyberFlippers](https://mrflippermen.github.io/es/cyberflipper/) · [Contacto](https://mrflippermen.github.io/es/contact/)
 
-## Tech Stack
+<a href="https://mrflippermen.github.io/es/about/#profile-results"><img src="public/images/emblems/top19.svg" width="244" alt="FLIPPERMEN · Top 19 mundial en Hack The Box, diciembre de 2026"></a>
 
-- **Framework:** [Astro 4](https://astro.build) — static site generation
-- **Styling:** SCSS + centralized design tokens (`_tokens.scss`)
-- **Content:** Markdown collections with Zod-validated frontmatter
-- **Icons:** Font Awesome 6 (CDN) + custom inline SVG components
-- **Deployment:** GitHub Pages via GitHub Actions
+Soy Esteban Jiménez, capitán de CyberFlippers en Quito, Ecuador. Me especializo en **Red Team, Active Directory y seguridad de aplicaciones web y APIs**. En Telefónica Ecuador trabajé con 264 casos de prueba de APIs REST y SOAP. En Libélula Soft puse en marcha la función interna de Red Team e integré revisiones de seguridad en Azure DevOps.
 
-## Quick Start
+En la UDLA diseño laboratorios CTF. Aquí publico notas de competición, referencias técnicas y experiencias de formación. Mi trabajo en Blue Team aporta la perspectiva de quienes investigan y corrigen los incidentes.
 
-### Prerequisites
+**English** · I lead CyberFlippers in Quito and specialize in Red Team assessments of Active Directory, web applications and APIs. This portfolio brings together my work in telecommunications and banking, CTF notes and teaching materials. Navigation is available in both languages. Some articles remain in Spanish.
 
-- Node.js 20.19.6 (see `.nvmrc`)
-- npm
+## Hack The Box · Fortresses
 
-### Commands
+<a href="https://mrflippermen.github.io/es/certs/htb-fortress-aws/"><img src="public/images/emblems/aws.webp" width="78" alt="AWS" title="AWS"></a>
+<a href="https://mrflippermen.github.io/es/certs/htb-fortress-context/"><img src="public/images/emblems/context.webp" width="78" alt="Context" title="Context"></a>
+<a href="https://mrflippermen.github.io/es/certs/htb-fortress-akerva/"><img src="public/images/emblems/akerva.webp" width="78" alt="Akerva" title="Akerva"></a>
+<a href="https://mrflippermen.github.io/es/certs/htb-fortress-faraday/"><img src="public/images/emblems/faraday.webp" width="78" alt="Faraday" title="Faraday"></a>
+<a href="https://mrflippermen.github.io/es/certs/htb-fortress-jet/"><img src="public/images/emblems/jet.webp" width="78" alt="Jet" title="Jet"></a>
+<a href="https://mrflippermen.github.io/es/certs/htb-fortress-synacktiv/"><img src="public/images/emblems/synacktiv.webp" width="78" alt="Synacktiv" title="Synacktiv"></a>
+
+Completé las seis Fortresses y seis [Pro Labs](https://mrflippermen.github.io/es/certs/#pro-labs). Los emblemas son ilustraciones propias de FLIPPERMEN. El Top 19 corresponde a diciembre de 2026. Mi formación para CAPE sigue en curso.
+
+## Explorar el archivo
+
+| Sección | Publicaciones en diciembre de 2026 | English |
+| --- | --- | --- |
+| [Writeups](https://mrflippermen.github.io/es/writeups/) | 40 informes de laboratorios y competencias | [Writeups](https://mrflippermen.github.io/en/writeups/) |
+| [Wiki](https://mrflippermen.github.io/es/wiki/) | 34 referencias técnicas | [Wiki](https://mrflippermen.github.io/en/wiki/) |
+| [Credenciales](https://mrflippermen.github.io/es/certs/) | 15 certificaciones y laboratorios completados | [Credentials](https://mrflippermen.github.io/en/certs/) |
+
+## Desarrollo local
+
+El sitio usa Astro 4, SCSS y colecciones Markdown validadas con Zod. Usa Node.js 20.19.6, la versión indicada en [`.nvmrc`](.nvmrc), y npm.
 
 ```bash
-npm ci               # Reproducible dependency installation
-npm run dev          # Dev server → http://localhost:4321
-npm run build        # Static build to /dist
-npm run preview      # Preview production build locally
+npm ci
+npm run dev
 ```
 
-## Project Structure
+Abre [localhost:4321/es/](http://localhost:4321/es/). Para revisar el resultado de producción, ejecuta `npm run build` y después `npm run preview`.
 
-```
-mrflippermen.github.io/
-├── src/
-│   ├── components/          # Astro components
-│   │   ├── about/           # About page sections
-│   │   ├── CommandHeader.astro
-│   │   ├── Icon.astro       # Inline SVG icons
-│   │   ├── SEOHead.astro
-│   │   └── TimelineItem.astro
-│   ├── layouts/
-│   │   └── BaseLayout.astro # Global shell, CSP, fonts, FA CDN
-│   ├── pages/
-│   │   ├── index.astro      # Landing / redirect
-│   │   └── [lang]/          # i18n routes (es/, en/)
-│   │       ├── index.astro
-│   │       ├── about.astro
-│   │       ├── cyberflipper.astro
-│   │       ├── contact.astro
-│   │       ├── writeups/    # CTF log index + detail
-│   │       ├── certs/       # Certifications index + detail
-│   │       └── wiki/        # Technical wiki index + detail
-│   ├── content/             # Markdown collections
-│   │   ├── writeups/        # CTF and HTB machine writeups
-│   │   ├── certs/           # Certifications and Pro Labs
-│   │   ├── guides/          # Technical guides
-│   │   ├── wiki/            # AD, forensics, exploitation wiki
-│   │   └── config.ts        # Zod schemas for all collections
-│   ├── i18n/
-│   │   └── utils.ts         # Translations and locale routing
-│   └── styles/
-│       ├── _tokens.scss     # Design tokens — single source of truth
-│       └── global.scss      # Base styles, animations, layout
-├── public/
-│   ├── images/              # Static images
-│   ├── favicon.svg
-│   ├── robots.txt
-│   └── .nojekyll            # Required for GitHub Pages
-├── .github/workflows/
-│   └── deploy.yml           # CI/CD to GitHub Pages
-└── astro.config.mjs
-```
+## Publicar y mantener el sitio
 
-## Key Design Decisions
+- Añade los artículos en [src/content](src/content/) siguiendo los [esquemas de las colecciones](src/content/config.ts). Las credenciales necesitan el campo `platform` para aparecer en el índice.
+- Mantén las rutas en [src/pages](src/pages/) y las traducciones en [src/i18n](src/i18n/). Comprueba los títulos, descripciones y enlaces de ambos idiomas.
+- Guarda las portadas WebP en [public/images/press](public/images/press/). Para la Wiki, registra el slug en [wikiArt.ts](src/components/wikiArt.ts). Mini Flipper, la tinta de imprenta y los emblemas forman parte de la identidad visual. Respeta la preferencia de movimiento reducido.
+- Documenta alcance, fuentes, fechas y limitaciones. Publica únicamente material autorizado. Excluye datos personales de terceros, secretos, evidencias privadas y material de examen. Distingue los resultados históricos de la formación en curso.
+- Antes de fusionar, revisa enlaces, navegación por teclado, móvil, imágenes, URL canónicas y [sitemap](https://mrflippermen.github.io/sitemap.xml). Conserva la atribución de terceros y publica solo métricas medidas.
 
-- **Design tokens** — all colors, spacing, typography defined once in `_tokens.scss`. Zero hardcoded values in components.
-- **Bilingual** — Spanish default, English fallback. Path-prefixed i18n via Astro's built-in routing.
-- **Content collections** — type-safe frontmatter with Zod schemas for writeups, certifications, guides, and wiki entries.
-- **Dark terminal aesthetic** — circuit-grid background, scanline overlay, mono display font, faction-based color coding (red/blue/purple teams).
-- **Performance** — inline SVG icons, preloaded Google Fonts, static assets via `public/`.
-
-## Content Management
-
-### Writeup
-
-```yaml
----
-title: "Machine Name - HTB"
-date: 2024-01-15
-excerpt: "Brief description"
-tags: ["Web", "PrivEsc", "Linux"]
-difficulty: "Medium"       # Easy | Medium | Hard | Insane
-platform: "HTB"            # HTB | VulnHub | TryHackMe | CTF | Fluid | CWL | Custom
-image: "/images/blog/file.png"
----
-```
-
-### Certification
-
-```yaml
----
-title: "Certification Name"
-date: 2024-01-15
-level: "Advanced"
-platform: "Hack The Box"
-image: "/images/about/file.png"
-category: "Red Team"
-tags: ["AD", "Exploitation"]
----
-```
-
-### Wiki entry
-
-```yaml
----
-title: "Attack Technique"
-description: "Brief overview"
-category: "AD"             # AD | Web | Forensics | Exploitation | Other
-date: 2024-01-15
-image: "/images/wiki/1.png"
----
-```
-
-## Styling
-
-DO:
-- Use CSS custom properties from `_tokens.scss` — `var(--red-team)`, `var(--text-muted)`, etc.
-- Use faction colors semantically — red for offensive, blue for defensive, purple for hybrid.
-
-DON'T:
-- Hardcode raw color values in component styles.
-- Use inline styles.
-
-## Deployment
-
-Push to `main` → GitHub Actions builds and deploys to:
-
-```
-https://mrflippermen.github.io/
-```
-
-Spanish default: `/es/` — English: `/en/` — Root redirects to `/es/`.
-
----
+[Portfolio quality](.github/workflows/portfolio-ci.yml) instala las dependencias desde el archivo de bloqueo, compila y comprueba ambas portadas. Al integrar cambios en `main`, [GitHub Actions](.github/workflows/deploy.yml) publica el sitio en GitHub Pages.
 
 MIT © 2026 mrflippermen
-
-## Editorial and release standards
-
-- Publish only material authorized for public disclosure. Do not publish private assessment evidence, credentials, exam material, or third-party personal information.
-- Use sources with dates and clearly distinguish verified achievements from plans or historical snapshots.
-- Maintain equivalent navigation and metadata across Spanish and English.
-- Run the production build, verify internal links, keyboard navigation, responsive layout and sitemap generation before merging.
-- Treat new content and dependency changes as reviewed pull requests; retain required attribution and licensing.
-
-The live site and this branch may differ until review and deployment are complete.
-
-## Release checklist
-
-| Quality gate | Evidence |
-| --- | --- |
-| Build | Successful production build from the lockfile |
-| Internationalization | Spanish and English routes checked |
-| Accessibility | Keyboard navigation, focus visibility, reduced motion |
-| SEO | Canonical URLs, actual sitemap and robots consistency |
-| Content | Source links, dates, verified claims and publication permission |
-| Performance | Record measured results, not invented metrics |
-
-## Editorial architecture
-
-Research articles should include a summary, scope, sources, limitations and publication date. Separate educational demonstrations from real-world assessments; never expose private evidence. Maintain equivalent summaries across locales. Drafts remain drafts until review.
