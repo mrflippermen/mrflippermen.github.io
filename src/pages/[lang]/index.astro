@@ -28,49 +28,33 @@ const directory = [
     count: certs.filter(({ data }) => data.platform).length },
 ] as const;
 
-const dateFormat = new Intl.DateTimeFormat(es ? 'es-EC' : 'en-GB', {
-  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
-});
-const fieldNotes = [
-  {
-    slug: '2026-09-18-holmes2026-s04-paper-ghost',
-    title: 'Paper Ghost',
-    episode: 'S04',
-    description: es
-      ? 'Reconstrucción de actividad a partir de artefactos de Windows, permisos de cámara y micrófono y registros SRUM.'
-      : 'Reconstructing activity from Windows artifacts, camera and microphone permissions, and SRUM records.',
-  },
-  {
-    slug: '2026-09-16-holmes2026-s02-bottle-out',
-    title: 'Bottle Out',
-    episode: 'S02',
-    description: es
-      ? 'Análisis de una imagen forense E01 y recuperación de rastros de un chat eliminado.'
-      : 'Examining a forensic E01 image and recovering traces of a deleted chat.',
-  },
-].flatMap(({ slug, ...note }) => {
-  const entry = writeups.find((post) => post.slug === slug);
-  return entry ? [{ entry, ...note }] : [];
-});
-
+const highlights = [
+  { tag: '01 / Red Team', title: 'Active Directory', path: 'certs/ad-rts', art: 'ad-bloodhound',
+    text: es ? 'Mi especialidad dentro de Red Team. Obtuve la certificación AD-RTS y sigo formándome para CAPE en Hack The Box.' : 'My Red Team specialty. I earned the AD-RTS certification and am studying for CAPE at Hack The Box.' },
+  { tag: '02 / AppSec', title: es ? 'De las APIs a la banca' : 'From APIs to banking', path: 'about/#experience', art: 'web-aislamiento',
+    text: es ? 'En Telefónica trabajé con 264 casos de prueba para APIs REST y SOAP. En Libélula Soft puse en marcha el programa interno de Red Team.' : 'At Telefónica I worked on 264 REST and SOAP API test cases. At Libélula Soft I launched the internal Red Team program.' },
+  { tag: '03 / Hack The Box', title: 'Grandmaster', path: 'certs/#fortresses', art: 'htb-fortress-aws',
+    text: es ? 'Completé las seis Fortresses y seis Pro Labs. En diciembre de 2026 alcancé el Top 19 mundial y el primer puesto en Ecuador.' : 'I completed six Fortresses and six Pro Labs. In December 2026 I ranked in the global top 19 and first in Ecuador.' },
+];
 const description = es
-  ? 'Esteban Jiménez (FLIPPERMEN). Investigación en ciberseguridad, análisis forense digital, laboratorios y competencias CTF desde Ecuador.'
-  : 'Esteban Jiménez (FLIPPERMEN). Cybersecurity research, digital forensics, labs and CTF competitions from Ecuador.';
+  ? 'Esteban Jiménez, FLIPPERMEN. Red Team y pentesting de Active Directory, aplicaciones web y APIs en Ecuador. Capitán de CyberFlippers.'
+  : 'Esteban Jiménez, FLIPPERMEN. Red Team and penetration testing for Active Directory, web applications and APIs in Ecuador. Captain of CyberFlippers.';
 ---
 
-<BaseLayout title="FLIPPERMEN | Esteban Jiménez" description={description} image="/images/mini-flipper.webp">
+<BaseLayout title="FLIPPERMEN | Esteban Jiménez · Red Team" description={description} image="/images/mini-flipper.webp">
   <div class="portfolio">
     <section class="lead" aria-labelledby="identity">
       <div class="lead-copy">
+        <p class="edition">RED TEAM / QUITO · EC</p>
         <h1 id="identity">FLIPPERMEN<span aria-hidden="true">.</span></h1>
         <a class="byline" href={`${base}/about/`}>
           <img src="/images/flippermen-portrait.webp" width="44" height="44" alt="" />
           <span><strong>Esteban Jiménez</strong><small>Quito, Ecuador</small></span>
         </a>
         <p class="lead-text">{es
-          ? 'Investigación en ciberseguridad, análisis forense y competencias CTF. Publico las notas y la evidencia que uso para reconstruir incidentes.'
-          : 'Cybersecurity research, digital forensics and CTF competitions. I publish the notes and evidence I use to reconstruct incidents.'}</p>
-        <a class="action primary" href="#field-notes">{es ? 'Leer la bitácora' : 'Read the field notes'} <span aria-hidden="true">↓</span></a>
+          ? 'Soy Esteban Jiménez. Me dedico al pentesting de Active Directory, aplicaciones web y APIs. Fuera del trabajo, capitaneo CyberFlippers y escribo sobre los retos que resuelvo en Hack The Box.'
+          : 'I’m Esteban Jiménez. I test Active Directory environments, web applications and APIs. Outside work, I captain CyberFlippers and write about the challenges I solve on Hack The Box.'}</p>
+        <a class="action primary" href="#field-notes">{es ? 'Ver mi trayectoria' : 'Explore my work'} <span aria-hidden="true">↓</span></a>
       </div>
 
       <figure class="hero-art">
@@ -85,33 +69,21 @@ const description = es
 
     <section class="portfolio-section field-section" aria-labelledby="field-notes">
       <div class="field-heading">
-        <h2 id="field-notes">{es ? 'Bitácora de campo' : 'Field notes'}</h2>
+        <h2 id="field-notes">{es ? 'Mi recorrido en Red Team' : 'My Red Team journey'}</h2>
         <a class="text-link" href={`${base}/writeups/`}>{es ? 'Todos los writeups' : 'All writeups'} <span aria-hidden="true">↗</span></a>
       </div>
       <div class="notes">
-        {fieldNotes.map(({ entry, title, episode, description }) => (
+        {highlights.map(({ tag, title, path, art, text }) => (
           <article class="note">
-            <span class="note-index" aria-hidden="true">{episode}</span>
+            <img class="cutout" src={`/images/press/${art}.webp`} width="96" height="96" alt="" loading="lazy" />
             <div class="note-copy">
-              <div class="note-meta">
-                <span>Holmes CTF / DFIR</span>
-                <time datetime={entry.data.date.toISOString().slice(0, 10)}>{dateFormat.format(entry.data.date)}</time>
-              </div>
-              <h3><a href={`${base}/writeups/${entry.slug}/`}>{title}</a></h3>
-              <p>{description}</p>
+              <div class="note-meta"><span>{tag}</span></div>
+              <h3><a href={`${base}/${path}${path.includes('#') ? '' : '/'}`}>{title}</a></h3>
+              <p>{text}</p>
             </div>
             <span class="note-arrow" aria-hidden="true">↗</span>
           </article>
         ))}
-        <article class="note reference">
-          <span class="note-index" aria-hidden="true">KB</span>
-          <div class="note-copy">
-            <div class="note-meta"><span>Wiki / DFIR</span></div>
-            <h3><a href={`${base}/wiki/forensics/`}>{es ? 'Forense digital y DFIR' : 'Digital forensics and DFIR'}</a></h3>
-            <p>{es ? 'Herramientas para analizar imágenes de disco, memoria y otros artefactos digitales.' : 'Tools for examining disk images, memory and other digital artifacts.'}</p>
-          </div>
-          <span class="note-arrow" aria-hidden="true">↗</span>
-        </article>
       </div>
     </section>
 
@@ -335,16 +307,16 @@ const description = es
     padding: .9rem .5rem .9rem .25rem;
     transition: background-color .2s;
   }
-  .note.reference { --note-accent: var(--berry); }
-  .note:is(:hover, :focus-within), .directory-link:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--paper) 7%, transparent); }
-  .note-index {
-    color: var(--note-accent);
-    font: 800 clamp(1.3rem, 2.7vw, 2.15rem)/1 var(--display);
-    text-align: center;
-    border-right: 1px solid var(--line);
-    padding-right: .5rem;
-    margin-top: .25rem;
+  .edition { color: var(--berry); font: 700 .85rem/1.4 var(--font-mono); letter-spacing: .12em; margin-bottom: .85rem; }
+  .cutout { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; align-self: center; }
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes type-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+    .edition { width: fit-content; animation: type-in .65s steps(21) both; }
+    .hero-screen img, .cutout { transition: transform .38s cubic-bezier(.2,.8,.2,1); }
+    .hero-art:hover img { transform: scale(1.045); }
+    .note:is(:hover,:focus-within) .cutout { transform: translateY(-3px) rotate(-5deg); }
   }
+  .note:is(:hover, :focus-within), .directory-link:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--paper) 7%, transparent); }
   .note-meta {
     display: flex;
     gap: .24rem .9rem;

@@ -12,12 +12,14 @@ const es = lang === 'es';
   </figure>
 
   <div class="identity">
+    <p class="role">RED TEAM / PENTESTER</p>
     <h1>Esteban <span>Jiménez<span class="name-stop" aria-hidden="true">.</span></span></h1>
     <p class="identity-summary">{es
-      ? 'Investigador de seguridad especializado en Active Directory, seguridad de APIs y evaluaciones autorizadas. Compito en CTF y documento lo que aprendo en laboratorios y casos de análisis forense.'
-      : 'Security researcher specializing in Active Directory, API security and authorized assessments. I compete in CTFs and document what I learn in labs and digital forensics cases.'}</p>
+      ? 'Me especializo en Red Team, con foco en Active Directory, aplicaciones web y APIs. En banca y telecomunicaciones he evaluado cómo se gestionan las identidades y los permisos. Mi experiencia en Blue Team me ayuda a explicar qué señales deja cada hallazgo.'
+      : 'I specialize in Red Team work across Active Directory, web applications and APIs. In banking and telecommunications, I have assessed how organizations manage identities and permissions. My Blue Team experience helps me explain what evidence each finding leaves behind.'}</p>
 
     <dl class="profile-entries">
+      <div><dt>Hack The Box</dt><dd>Grandmaster · {es ? 'Top 19 mundial, dic. 2026' : 'Global top 19, Dec 2026'}</dd></div>
       <div>
         <dt>{es ? 'Equipo' : 'Team'}</dt>
         <dd><a href={`/${lang}/cyberflipper/`}>{es ? 'Capitán de CyberFlippers' : 'CyberFlippers captain'}</a></dd>
@@ -37,6 +39,16 @@ const es = lang === 'es';
 </header>
 
 <style>
+  .role { font: 700 .85rem/1.4 var(--font-mono); letter-spacing: .12em; margin-bottom: .8rem; color: #852041; }
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes settle { from { transform: translateY(14px) rotate(-3deg); opacity: .45; } to { transform: none; opacity: 1; } }
+    @keyframes line-in { from { transform: translateX(-10px); opacity: .25; } to { transform: none; opacity: 1; } }
+    .portrait-print { animation: settle .58s ease-out both; }
+    .profile-entries > div { animation: line-in .32s ease-out backwards; }
+    .profile-entries > div:nth-child(2) { animation-delay: .09s; }
+    .profile-entries > div:nth-child(3) { animation-delay: .18s; }
+    .profile-entries > div:nth-child(4) { animation-delay: .27s; }
+  }
   .profile-header {
     display: grid;
     grid-template-columns: minmax(10rem, .72fr) minmax(0, 1.28fr);
