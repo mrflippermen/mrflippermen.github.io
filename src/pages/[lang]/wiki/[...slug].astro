@@ -24,7 +24,7 @@ const lang = getLangFromUrl(Astro.url);
       <div class="breadcrumb">
         <a href={`/${lang}/wiki`}>← {lang === 'es' ? 'VOLVER A WIKI' : 'BACK TO WIKI'}</a>
       </div>
-      <img class="guide-print" src={art} alt="" width="228" height="200" fetchpriority="high" />
+      <img class="guide-print" data-widths="160 240 456" sizes="(max-width: 48rem) 30vw, 228px" src={art} alt="" width="228" height="200" fetchpriority="high" />
       <h1>{entry.data.title}</h1>
       <p class="description">{entry.data.description}</p>
     </header>

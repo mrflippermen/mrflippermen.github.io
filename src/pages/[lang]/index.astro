@@ -48,7 +48,7 @@ const description = es
         <p class="edition">RED TEAM / QUITO · EC</p>
         <h1 id="identity">FLIPPERMEN<span aria-hidden="true">.</span></h1>
         <a class="byline" href={`${base}/about/`}>
-          <img src="/images/flippermen-portrait.webp" width="44" height="44" alt="" />
+          <img src="/images/flippermen-portrait.webp" width="44" data-widths="48 96" sizes="44px" height="44" alt="" />
           <span><strong>Esteban Jiménez</strong><small>Quito, Ecuador</small></span>
         </a>
         <p class="lead-text">{es
@@ -59,7 +59,7 @@ const description = es
 
       <figure class="hero-art">
         <div class="hero-screen">
-          <img src="/images/mini-flipper.webp" width="1080" height="1080"
+          <img src="/images/mini-flipper.webp" width="1080" data-widths="360 540 800 1080" sizes="(max-width: 49rem) 90vw, (max-width: 78rem) 42vw, 520px" height="1080"
             alt={es ? 'Mini Flipper, el robot de estética retro de FLIPPERMEN' : 'Mini Flipper, FLIPPERMEN’s retro robot'}
             fetchpriority="high" />
         </div>
@@ -75,7 +75,7 @@ const description = es
       <div class="notes">
         {highlights.map(({ tag, title, path, art, text }) => (
           <article class="note">
-            <img class="cutout" src={`/images/press/${art}.webp`} width="96" height="96" alt="" loading="lazy" />
+            <img class="cutout" data-widths="80 160" sizes="80px" src={`/images/press/${art}.webp`} width="96" height="96" alt="" loading="lazy" />
             <div class="note-copy">
               <div class="note-meta"><span>{tag}</span></div>
               <h3><a href={`${base}/${path}${path.includes('#') ? '' : '/'}`}>{title}</a></h3>
@@ -110,7 +110,7 @@ const description = es
         <a class="text-link" href={`${base}/cyberflipper/`}>{es ? 'Conocer al equipo' : 'Meet the team'} <span aria-hidden="true">↗</span></a>
       </div>
       <div class="team-image" aria-hidden="true">
-        <img src="/images/cyberflippers-atelier-small.webp" width="720" height="480" alt="" loading="lazy" decoding="async" />
+        <img src="/images/cyberflippers-atelier-small.webp" width="720" data-widths="360 540 720" sizes="(max-width: 49rem) 90vw, 520px" height="480" alt="" loading="lazy" decoding="async" />
       </div>
     </section>
 

@@ -1,4 +1,5 @@
 ---
+import Icon from '../../../components/Icon.astro';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getLangFromUrl } from '../../../i18n/utils';
@@ -52,14 +53,14 @@ const dateStr = new Date(entry.data.date).toLocaleDateString(
     <!-- Background image (blurred) -->
     {entry.data.image && (
       <div class="hero-bg">
-        <img src={entry.data.image} alt="" aria-hidden="true" />
+        <img src={entry.data.image} alt="" data-widths="72" sizes="72px" fetchpriority="low" aria-hidden="true" />
       </div>
     )}
 
     <div class="hero-inner">
       <!-- Back link -->
       <a href={`/${lang}/certs`} class="back-link">
-        <i class="fas fa-chevron-left"></i>
+        <span aria-hidden="true">‹</span>
         {es ? 'BÓVEDA DE CREDENCIALES' : 'CREDENTIALS VAULT'}
       </a>
 
@@ -67,7 +68,7 @@ const dateStr = new Date(entry.data.date).toLocaleDateString(
         <!-- Cert image / badge -->
         {entry.data.image && (
           <div class="hero-img-wrap">
-            <img src={entry.data.image} alt={entry.data.title} />
+            <img src={entry.data.image} alt={entry.data.title} data-widths="240 360 640" sizes="(max-width: 48rem) 320px, 220px" fetchpriority="high" />
             <div class="hero-img-scan"></div>
           </div>
         )}
@@ -93,18 +94,18 @@ const dateStr = new Date(entry.data.date).toLocaleDateString(
 
           <div class="hero-meta-row">
             <span class="meta-item">
-              <i class="fas fa-calendar-check"></i>
+              <Icon name="calendar-alt" />
               {es ? 'Obtenido:' : 'Earned:'} {dateStr}
             </span>
             {entry.data.duration && (
               <span class="meta-item">
-                <i class="fas fa-clock"></i>
+                <span aria-hidden="true">◷</span>
                 {entry.data.duration}
               </span>
             )}
             {entry.data.certId && (
               <span class="meta-item mono">
-                <i class="fas fa-fingerprint"></i>
+                <span aria-hidden="true">#</span>
                 ID: {entry.data.certId}
               </span>
             )}
@@ -135,11 +136,11 @@ const dateStr = new Date(entry.data.date).toLocaleDateString(
   <!-- ── FOOTER NAV ── -->
   <div class="cert-nav">
     <a href={`/${lang}/certs`} class="nav-btn">
-      <i class="fas fa-arrow-left"></i>
+      <span aria-hidden="true">←</span>
       {es ? 'Volver a Credenciales' : 'Back to Credentials'}
     </a>
     <a href={`/${lang}/about`} class="nav-btn secondary">
-      <i class="fas fa-user-secret"></i>
+      <Icon name="user-secret" />
       {es ? 'Ver Perfil Completo' : 'View Full Profile'}
     </a>
   </div>
@@ -222,6 +223,8 @@ const dateStr = new Date(entry.data.date).toLocaleDateString(
 }
 
 .hero-img-wrap img {
+  aspect-ratio: 5 / 3;
+  object-fit: contain;
   width: 100%;
   display: block;
   filter: grayscale(10%);

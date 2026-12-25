@@ -8,10 +8,10 @@ const es = lang === 'es';
 
 <header class="profile-header">
   <figure class="portrait-print">
-    <img src="/images/flippermen-portrait.webp" alt="Esteban Jiménez" width="840" height="1260" fetchpriority="high" />
+    <img src="/images/flippermen-portrait.webp" alt="Esteban Jiménez" width="840" data-widths="320 480 760" sizes="(max-width: 42rem) 86vw, 360px" height="1260" fetchpriority="high" />
     <figcaption>
       <a class="rank-ticket" href="#profile-results">
-        <img src="/images/emblems/flippermen-top19.webp" width="480" height="480" alt={es ? 'FLIPPERMEN · Top 19 mundial de Hack The Box, diciembre de 2026' : 'FLIPPERMEN · Hack The Box global top 19, December 2026'} />
+        <img src="/images/emblems/flippermen-top19.webp" width="480" height="480" data-widths="192 384" sizes="176px" loading="lazy" decoding="async" alt={es ? 'FLIPPERMEN · Top 19 mundial de Hack The Box, diciembre de 2026' : 'FLIPPERMEN · Hack The Box global top 19, December 2026'} />
       </a>
     </figcaption>
   </figure>
@@ -42,7 +42,7 @@ const es = lang === 'es';
     <nav aria-label="Hack The Box Fortresses" class="fortress-strip">
       {fortresses.map(name => (
         <a href={`/${lang}/certs/htb-fortress-${name.toLowerCase()}/`}>
-          <img src={`/images/emblems/${name.toLowerCase()}.webp`} width="64" height="64" alt="" />
+          <img src={`/images/emblems/${name.toLowerCase()}.webp`} width="64" height="64" loading="lazy" decoding="async" alt="" />
           <span>{name}</span>
         </a>
       ))}
