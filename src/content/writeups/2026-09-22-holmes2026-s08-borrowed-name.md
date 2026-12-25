@@ -5,7 +5,7 @@ description: "DFIR de un incidente Active Directory: agente AdaptixC2 vía DLL s
 excerpt: "USB con DLL sideloading despliega AdaptixC2; se descifra el PCAP RC4 y se reconstruye la cadena Internal Monologue → ResetNightmare → movimiento lateral a DC02."
 platform: "HTB"
 difficulty: "Insane"
-image: "/images/blog/holmes-s08.svg"
+image: "/images/press/holmes2026-s08-borrowed-name.webp"
 tags:
   - "DFIR"
   - "Active Directory"

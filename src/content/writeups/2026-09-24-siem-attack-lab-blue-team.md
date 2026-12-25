@@ -5,7 +5,7 @@ description: "Investigación blue-team de una cadena SQLi→LFI→Upload→RCE�
 excerpt: "Del access.log a la alerta: cómo un SOC (Filebeat + Logstash + Elasticsearch + Kibana) detecta una cadena de explotación completa, banea al atacante con acme-shield y siembra flags falsas para engañar a agentes de IA."
 platform: "Custom"
 difficulty: "Hard"
-image: "/images/blog/siem-lab.svg"
+image: "/images/press/siem-attack-lab-blue-team.webp"
 tags:
   - "Blue Team"
   - "SIEM"

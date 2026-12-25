@@ -24,4 +24,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-# Sitemap intentionally omitted until a validated sitemap is generated.
+Sitemap: https://mrflippermen.github.io/sitemap.xml

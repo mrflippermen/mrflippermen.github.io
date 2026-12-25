@@ -154,11 +154,12 @@ const externals = [
 ];
 ---
 
-<BaseLayout title={`OSINT | ${t('nav.osint')}`}>
+<BaseLayout title="OSINT Ecuador | FLIPPERMEN" image="/images/press/osint.webp" description={es ? 'Directorio de fuentes públicas de Ecuador y recursos para consultar y contrastar información abierta.' : 'Directory of Ecuadorian public sources and resources for cross-checking open information.'}>
 <div class="osint-page">
 
   <section class="osint-hero">
     <div class="osint-hero-inner">
+      <img class="map-print" src="/images/press/osint.webp" width="756" height="504" alt="" fetchpriority="high" />
       <div class="osint-title-block">
         <p class="osint-overtitle">// OPEN SOURCE INTELLIGENCE //</p>
         <h1 class="osint-title glitch" data-text="OSINT ECUADOR">OSINT ECUADOR</h1>
@@ -669,7 +670,12 @@ const externals = [
   padding-bottom: 3rem;
 }
 
-.osint-title-block { }
+.map-print { width: 100%; height: auto; margin-bottom: 1rem; }
+@media (min-width: 58rem) {
+  .osint-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) 33%; align-items: center; gap: 2rem; }
+  .map-print { grid-column: 2; grid-row: 1; margin: 0; }
+  .osint-title-block { grid-area: 1 / 1; }
+}
 
 .osint-overtitle {
   font-family: var(--font-mono);

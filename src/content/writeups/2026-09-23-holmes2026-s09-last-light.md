@@ -5,7 +5,7 @@ description: "Forense de un volcado de memoria Windows (DC02, bosque DIOGENES): 
 excerpt: "El escenario final del arco. Un memory.elf de QEMU esconde la toma total del bosque DIOGENES: implante svc_bkup, golden ticket de Administrator con SID-history de Enterprise Admins raíz, RBCD y robo de _TOKEN de una sesión RDP de un Domain Admin."
 platform: "HTB"
 difficulty: "Insane"
-image: "/images/blog/holmes-s09.svg"
+image: "/images/press/holmes2026-s09-last-light.webp"
 tags:
   - "DFIR"
   - "Memory Forensics"

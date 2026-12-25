@@ -5,7 +5,7 @@ description: "Triage KAPE de Windows: reconstruir un ataque de USB dropper (spyw
 excerpt: "Un pendrive falso de actualización enciende mic y webcam y exfiltra 172 MB; lo reconstruimos desde hives, ConsentStore, SRUM e índice de Windows Search."
 platform: "HTB"
 difficulty: "Easy"
-image: "/images/blog/holmes-s04.svg"
+image: "/images/press/holmes2026-s04-paper-ghost.webp"
 tags:
   - "DFIR"
   - "KAPE"
