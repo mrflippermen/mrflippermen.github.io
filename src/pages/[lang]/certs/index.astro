@@ -28,7 +28,7 @@ const dateFormat = new Intl.DateTimeFormat(es ? 'es-EC' : 'en-GB', {
 });
 ---
 
-<ArchiveLayout title={title} description={description}>
+<ArchiveLayout image="/images/press/credentials.webp" title={title} description={description}>
   <nav class="credential-index" aria-label={es ? 'Tipos de credenciales' : 'Credential types'}>
     {groups.map(({ id, title, entries }) => (
       <a href={`#${id}`}>{title} <span aria-hidden="true">{entries.length}</span></a>
@@ -112,6 +112,7 @@ const dateFormat = new Intl.DateTimeFormat(es ? 'es-EC' : 'en-GB', {
     border-bottom: 1px solid var(--site-line);
   }
 
+  .credential img[src*="htb-fortress-"] { background: #090807; padding: 0; aspect-ratio: 5 / 3; }
   .credential-copy { padding: .74rem; }
   .credential-meta, .credential-tags { display: flex; flex-wrap: wrap; gap: .22rem .6rem; color: var(--site-muted); font: .69rem/1.4 var(--font-mono); }
   .credential-meta span { color: var(--site-accent); }

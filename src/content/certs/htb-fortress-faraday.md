@@ -1,4 +1,5 @@
 ---
+image: "/images/press/htb-fortress-faraday.webp"
 title: "HTB Fortress — Respected by Faraday"
 date: 2025-03-15
 description: "Completion del Faraday Fortress en HackTheBox. Diseñado por la plataforma de gestión de vulnerabilidades Faraday, el entorno pone a prueba el entendimiento de flujos de trabajo de seguridad ofensiva. Rarity: 0.05% de usuarios."

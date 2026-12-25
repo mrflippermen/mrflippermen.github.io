@@ -1,4 +1,5 @@
 ---
+image: "/images/press/htb-fortress-jet.webp"
 title: "HTB Fortress — Respected by Jet"
 date: 2025-03-11
 description: "Completion del Jet Fortress en HackTheBox. Entorno que expone una superficie de ataque construida alrededor de aplicaciones modernas y pipelines de datos. Rarity: 0.13% de usuarios."

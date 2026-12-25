@@ -1,4 +1,5 @@
 ---
+image: "/images/press/htb-fortress-aws.webp"
 title: "HTB Fortress — Respected by AWS"
 date: 2025-03-31
 description: "Completion del AWS Fortress en HackTheBox. Entorno diseñado por Amazon Web Services orientado a cloud security: IAM misconfigurations, servicios mal configurados y movimiento lateral en entornos cloud. Rarity: 0.04% de usuarios."
