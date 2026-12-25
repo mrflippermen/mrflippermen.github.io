@@ -5,7 +5,7 @@ description: "Cadena de suministro en Gitea: paquete Python con backdoor Meterpr
 excerpt: "DFIR sobre triage UAC de Linux e infra del atacante: paquete Python envenenado en Gitea, implante Meterpreter XOR, LFI en Flask y bkcrack contra ZipCrypto."
 platform: "HTB"
 difficulty: "Medium"
-image: "/images/blog/holmes-s05.svg"
+image: "/images/press/holmes2026-s05-poisoned-branch.webp"
 tags:
   - "DFIR"
   - "Linux"

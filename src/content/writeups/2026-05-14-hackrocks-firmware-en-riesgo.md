@@ -5,7 +5,7 @@ description: "Análisis de firmware: extracción del sistema de archivos con bin
 excerpt: "binwalk/unblob para extraer el filesystem → grep de credenciales y claves embebidas."
 platform: "CTF"
 difficulty: "Medium"
-image: "/images/ctf.svg"
+image: "/images/press/hackrocks-firmware-en-riesgo.webp"
 tags:
   - "Forense"
   - "Firmware"

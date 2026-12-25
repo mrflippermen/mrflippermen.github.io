@@ -25,7 +25,7 @@ const platforms = [...new Set(writeups.map(({ data }) => data.platform ?? 'Other
   .map((id) => ({ id, label: platformName(id) }));
 ---
 
-<ArchiveLayout title={title} description={description}>
+<ArchiveLayout title={title} description={description} image={writeups[0]?.data.image}>
   <ArchiveFilter label={es ? 'Plataformas' : 'Platforms'} options={platforms} total={writeups.length}
     placeholder={es ? 'Título, etiqueta o dificultad' : 'Title, tag or difficulty'}>
     <div class="writeup-ledger">
@@ -88,10 +88,15 @@ const platforms = [...new Set(writeups.map(({ data }) => data.platform ?? 'Other
   .writeup-copy p { margin-top: .34rem; color: var(--site-muted); font-size: .88rem; line-height: 1.5; }
   .writeup-tags { display: flex; flex-wrap: wrap; gap: .18rem .58rem; margin-top: .45rem; overflow-wrap: anywhere; }
   .writeup-difficulty { color: var(--site-berry); }
+  .writeup-art[src^="/images/press/"] { object-fit: cover; }
+  @media (prefers-reduced-motion: no-preference) {
+    .writeup-art { transition: transform .22s ease; }
+    .writeup-row:is(:hover, :focus-within) .writeup-art { transform: rotate(-2deg) translateY(-3px); }
+  }
   .writeup-art {
     display: block;
     width: 100%;
-    aspect-ratio: 2 / 1;
+    aspect-ratio: 3 / 2;
     object-fit: contain;
     border: 1px solid var(--site-line);
     background: var(--site-bg);

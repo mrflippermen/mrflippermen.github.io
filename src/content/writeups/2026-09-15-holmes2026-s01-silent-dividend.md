@@ -5,7 +5,7 @@ description: "RE de una app Electron TrustSettle con script Lua ofuscado que exf
 excerpt: "Un cliente de liquidación que parece inofensivo vigila C:\\Users\\Public, roba tu .env por WinHTTP y esconde sus flags dentro de dos smart contracts. Ingeniería inversa de Electron + Lua + EVM, sin ejecutar el binario."
 platform: "HTB"
 difficulty: "Medium"
-image: "/images/blog/holmes-s01.svg"
+image: "/images/press/holmes2026-s01-silent-dividend.webp"
 tags:
   - "DFIR"
   - "Reverse Engineering"

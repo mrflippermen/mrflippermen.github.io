@@ -5,7 +5,7 @@ description: "Forense de firmware de head-unit Android: del updater privilegiado
 excerpt: "Un system.img de infoentretenimiento oculta una cadena de suministro: TWCore push por MQTT → loader reflexivo com.tw.jar1 → stage DexClassLoader → framework C2 sdk.jar → módulo relay com.miyc.transfer. 20 flags, del APK a las coordenadas del relay aparcado."
 platform: "HTB"
 difficulty: "Hard"
-image: "/images/blog/holmes-s06.svg"
+image: "/images/press/holmes2026-s06-silent-passenger.webp"
 tags:
   - "DFIR"
   - "Firmware"

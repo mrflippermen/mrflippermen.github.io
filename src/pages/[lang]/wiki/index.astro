@@ -34,7 +34,7 @@ const options = Object.entries(categories)
   .map(([id, label]) => ({ id, label, count: categoryCounts.get(id) }));
 ---
 
-<ArchiveLayout title={title} description={description}>
+<ArchiveLayout title={title} description={description} image="/images/press/wiki.webp">
   <ArchiveFilter label={es ? 'Temas de la wiki' : 'Wiki topics'} options={options} total={entries.length}
     placeholder={es ? 'Título o tema' : 'Title or topic'}>
     <div class="wiki-ledger">

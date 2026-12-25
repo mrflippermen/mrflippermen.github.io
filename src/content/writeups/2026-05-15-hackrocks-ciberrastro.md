@@ -5,7 +5,7 @@ description: "Investigación OSINT: correlación de usuarios, redes sociales y f
 excerpt: "Pivotar entre username, redes y filtraciones para reconstruir el rastro digital del objetivo."
 platform: "CTF"
 difficulty: "Hard"
-image: "/images/ctf.svg"
+image: "/images/press/hackrocks-ciberrastro.webp"
 tags:
   - "OSINT"
   - "Username"
