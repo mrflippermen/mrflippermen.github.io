@@ -407,3 +407,12 @@ footer {
         letter-spacing: 0.5px;
     }
 }
+
+// Keep long titles, links and technical examples within small screens.
+main, main article { min-width: 0; overflow-wrap: anywhere; }
+main article img { max-width: 100%; }
+main article pre, main article table { max-width: 100%; overflow-x: auto; }
+main article table { display: block; }
+main article pre { overflow-wrap: normal; }
+body > footer a { display: inline-block; padding: .65rem .35rem; }
+body > footer a:hover { color: var(--site-ink); text-decoration: underline; text-shadow: none; }

@@ -288,8 +288,8 @@ Rubeus.exe diamond /krbkey:<RC4_de_krbtgt> /user:usuario_normal /password:Pass12
 
 ## Entradas Relacionadas
 
-- **[Kerberos en Active Directory](/wiki/ad-kerberos)** - Fundamentos del protocolo
-- **[Impacket](/wiki/ad-impacket)** - `GetUserSPNs.py` (Kerberoasting) y `getST.py` (S4U)
-- **[Mimikatz](/wiki/ad-mimikatz)** - Golden/Silver Tickets, DCSync, Pass-the-Hash
-- **[Active Directory Certificate Services (ADCS)](/wiki/ad-adcs)** - Abuso de certificados combinable con `asktgt /certificate`
-- **[Constrained Delegation](/wiki/ad-delegation)** - Teoria y explotacion de delegacion Kerberos
+- **Kerberos en Active Directory** - Fundamentos del protocolo
+- **[Impacket](../ad-impacket/)** - `GetUserSPNs.py` (Kerberoasting) y `getST.py` (S4U)
+- **[Mimikatz](../ad-mimikatz/)** - Golden/Silver Tickets, DCSync, Pass-the-Hash
+- **Active Directory Certificate Services (ADCS)** - Abuso de certificados combinable con `asktgt /certificate`
+- **Constrained Delegation** - Teoria y explotacion de delegacion Kerberos

@@ -326,7 +326,7 @@ const dateStr = new Date(entry.data.date).toLocaleDateString(
 /* ── Content ── */
 .cert-body-wrap {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .cert-content {
@@ -338,6 +338,10 @@ const dateStr = new Date(entry.data.date).toLocaleDateString(
 }
 
 /* Markdown styles */
+.cert-content :global(img) { max-width: 100%; height: auto; }
+.cert-content :global(pre), .cert-content :global(table) { max-width: 100%; overflow-x: auto; }
+.cert-content :global(table) { display: block; }
+
 .cert-content :global(h2) {
   font-family: var(--font-display);
   font-size: 1.3rem;

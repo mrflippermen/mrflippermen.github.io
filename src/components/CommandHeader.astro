@@ -8,6 +8,7 @@ const otherLang = es ? 'en' : 'es';
 const otherPath = Astro.url.pathname.replace(/^\/(es|en)(?=\/|$)/, `/${otherLang}`);
 const links = [
   { path: 'about', label: es ? 'Perfil' : 'Profile' },
+  { path: 'blog', label: 'Blog' },
   { path: 'writeups', label: 'Writeups' },
   { path: 'wiki', label: 'Wiki' },
   { path: 'certs', label: es ? 'Credenciales' : 'Credentials' },

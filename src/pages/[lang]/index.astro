@@ -17,6 +17,8 @@ const [writeups, wiki, certs] = await Promise.all([
 const directory = [
   { path: 'about', title: es ? 'Perfil' : 'Profile',
     description: es ? 'Trayectoria, especialidades y proyectos.' : 'Experience, specialties and projects.' },
+  { path: 'blog', title: 'Blog',
+    description: es ? 'Estudios, pruebas y lecciones de seguridad.' : 'Security studies, tests and lessons learned.' },
   { path: 'writeups', title: 'Writeups',
     description: es ? 'Bitácora de laboratorios y competencias CTF.' : 'Lab notes and CTF competition writeups.',
     count: writeups.length },
@@ -55,6 +57,7 @@ const description = es
           ? 'Soy Esteban Jiménez. Me dedico al pentesting de Active Directory, aplicaciones web y APIs. Fuera del trabajo, capitaneo CyberFlippers y escribo sobre los retos que resuelvo en Hack The Box.'
           : 'I’m Esteban Jiménez. I test Active Directory environments, web applications and APIs. Outside work, I captain CyberFlippers and write about the challenges I solve on Hack The Box.'}</p>
         <a class="action primary" href="#field-notes">{es ? 'Ver mi trayectoria' : 'Explore my work'} <span aria-hidden="true">↓</span></a>
+        <a class="action secondary" href={`${base}/blog/`}>{es ? 'Leer el blog' : 'Read the blog'} <span aria-hidden="true">↗</span></a>
       </div>
 
       <figure class="hero-art">
@@ -151,7 +154,7 @@ const description = es
   h1, h2 { font-family: var(--display); font-weight: 800; }
   h1 {
     color: var(--paper);
-    font-size: clamp(4.3rem, 9.4vw, 9.55rem);
+    font-size: min(7vw, 6rem);
     letter-spacing: -.035em;
     line-height: .88;
     margin: 0 0 clamp(1.2rem, 3vw, 2.15rem);
@@ -207,6 +210,7 @@ const description = es
   .action:hover { text-shadow: none; }
   .primary { margin-top: 1.3rem; color: var(--ink); border-color: var(--acid); background: var(--acid); box-shadow: .25rem .25rem 0 var(--berry-ink); }
   .primary:hover, .primary:focus-visible { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+  .lead .secondary { margin: .8rem 0 0 .4rem; }
   .secondary { color: var(--paper); }
   .secondary:hover, .secondary:focus-visible { color: var(--acid); border-color: var(--acid); }
 
@@ -403,8 +407,8 @@ const description = es
   }
 
   @media (max-width: 49rem) {
-    .lead { grid-template-columns: 1fr; gap: 1.8rem; padding-top: 1.75rem; }
-    h1 { font-size: clamp(3.75rem, 15vw, 7.4rem); }
+    .lead { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; padding-top: 1.75rem; }
+    h1 { font-size: min(12.6vw, 6.2rem); }
     .hero-art { rotate: .75deg; }
     .hero-screen { aspect-ratio: 1.23; }
     .field-section { grid-template-columns: 1fr; gap: .8rem; }

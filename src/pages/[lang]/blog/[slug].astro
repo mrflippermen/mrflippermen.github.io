@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { postsFor } from '../../../blog';
+import { getLangFromUrl } from '../../../i18n/utils';
+
+export async function getStaticPaths() {
+  return (await Promise.all((['es', 'en'] as const).map(async lang =>
+    (await postsFor(lang)).map(item => ({ params: { lang, slug: item.slug }, props: item }))
+  ))).flat();
+}
+
+const lang = getLangFromUrl(Astro.url);
+const { post, locale, category, date, displayDate } = Astro.props;
+const { Content } = await post.render();
+---
+
+<BaseLayout type="article" title={post.data.title + ' | Blog · FLIPPERMEN'} description={post.data.description}
+  image="/images/press/dfir-relojes.webp">
+  <article>
+    <a href={`/${lang}/blog/`}>← Blog</a>
+    <header>
+      <p>{category} · <time datetime={date}>{displayDate}</time> · Esteban Jiménez</p>
+      <h1 lang={locale}>{post.data.title}</h1>
+      <div lang={locale}>{post.data.description}</div>
+    </header>
+    <div class="copy" lang={locale}><Content /></div>
+    <a href={`/${lang}/blog/`}>← {lang === 'es' ? 'Todos los artículos' : 'All articles'}</a>
+  </article>
+</BaseLayout>
+
+<style>
+  article { width: min(100% - 2.5rem, 46rem); margin: 3rem auto; color: var(--site-ink); overflow-wrap: anywhere; }
+  header, .copy { margin: 2rem 0; padding-bottom: 1.8rem; border-bottom: 1px solid var(--site-line); }
+  header p { color: var(--site-berry); font: .85rem/1.6 var(--font-mono); }
+  header div { color: var(--site-muted); font-size: 1.25rem; }
+  h1 { font: italic 800 clamp(2.4rem, 7vw, 5rem)/1 var(--site-display); margin: 1rem 0; }
+  .copy { font: 1.12rem/1.75 var(--font-sans); }
+  .copy :global(h2) { font: 800 2rem/1.15 var(--site-display); margin: 2rem 0 .8rem; }
+  .copy :global(p), .copy :global(li) { margin-bottom: 1rem; }
+  .copy :global(ul), .copy :global(ol) { padding-left: 1.5rem; }
+  .copy :global(blockquote) { border-left: .25rem solid var(--site-berry); padding-left: 1rem; font-style: italic; }
+  article :global(a) { color: var(--site-accent); text-decoration: underline; text-underline-offset: .2em; }
+</style>

@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
+    "postbuild": "node scripts/check-pages.mjs && node scripts/check-images.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
