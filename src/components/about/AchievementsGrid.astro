@@ -38,7 +38,7 @@ const records = [
     {records.map(({ image, title, result, description, alt }) => (
       <figure class="result">
         <div class="result-photo">
-          <img src={image} alt={alt} loading="lazy" decoding="async" />
+          <img src={image} data-widths="320 480 760" sizes="(max-width: 42rem) 90vw, 340px" alt={alt} loading="lazy" decoding="async" />
         </div>
         <figcaption>
           <h3>{title}</h3>

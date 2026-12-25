@@ -50,7 +50,7 @@ const platforms = [...new Set(writeups.map(({ data }) => data.platform ?? 'Other
                 </div>
               )}
             </div>
-            {data.image && <img class="writeup-art" src={data.image} alt="" loading="lazy" decoding="async" />}
+            {data.image && <img data-widths="120 240 320 560" sizes="(max-width: 42rem) 23vw, (max-width: 78rem) 22vw, 280px" class:list={['writeup-art', { 'press-art': data.image.startsWith('/images/press/') }]} src={data.image} alt="" loading="lazy" decoding="async" />}
           </article>
         );
       })}
@@ -88,7 +88,7 @@ const platforms = [...new Set(writeups.map(({ data }) => data.platform ?? 'Other
   .writeup-copy p { margin-top: .34rem; color: var(--site-muted); font-size: .88rem; line-height: 1.5; }
   .writeup-tags { display: flex; flex-wrap: wrap; gap: .18rem .58rem; margin-top: .45rem; overflow-wrap: anywhere; }
   .writeup-difficulty { color: var(--site-berry); }
-  .writeup-art[src^="/images/press/"] { object-fit: cover; }
+  .writeup-art.press-art { object-fit: cover; }
   @media (prefers-reduced-motion: no-preference) {
     .writeup-art { transition: transform .22s ease; }
     .writeup-row:is(:hover, :focus-within) .writeup-art { transform: rotate(-2deg) translateY(-3px); }

@@ -16,7 +16,7 @@ const es = getLangFromUrl(Astro.url) === 'es';
 
 <Tag class="award-card" href={link}>
   {image && (
-    <img class:list={['award-image', { contain: fit === 'contain' }]} src={image} alt="" loading="lazy" decoding="async" />
+    <img class:list={['award-image', { contain: fit === 'contain' }]} src={image} data-widths="320 480 760" sizes="(max-width: 38rem) 90vw, 380px" alt="" loading="lazy" decoding="async" />
   )}
   <div class="award-body">
     <h3>{title}</h3>

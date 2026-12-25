@@ -49,7 +49,7 @@ const options = Object.entries(categories)
               <h2><a href={`/${lang}/wiki/${slug}/`}>{data.title}</a></h2>
               {data.description && <p>{data.description}</p>}
             </div>
-            <img class="wiki-print" src={wikiArt(slug, data.image)} width="84" height="76" alt="" loading="lazy" decoding="async" />
+            <img class="wiki-print" data-widths="84 168" sizes="84px" src={wikiArt(slug, data.image)} width="84" height="76" alt="" loading="lazy" decoding="async" />
           </article>
         );
       })}
