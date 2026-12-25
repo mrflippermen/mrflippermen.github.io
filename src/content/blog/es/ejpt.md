@@ -1,13 +1,34 @@
 ---
-title: "Cómo preparar el eJPT con un diario de estudio"
-description: "Una rutina de 45 minutos y una ficha para distinguir lo que recuerdas de lo que todavía necesitas repasar."
+title: "Qué evalúa el eJPT y cómo leer el informe de resultados"
+description: "Las cuatro áreas del eJPT, su peso en la evaluación y un ejemplo para interpretar el desglose de INE."
 date: 2026-12-25
 category: estudio
 tags: [eJPT, aprendizaje, repaso]
 draft: false
 ---
 
-Al releer tus apuntes, una explicación puede parecerte obvia. Cierra el cuaderno e intenta explicarla con tus palabras. El punto donde te quedas en blanco te da un objetivo concreto para la siguiente sesión.
+El eJPT es una certificación práctica de nivel inicial de INE Security. Una de las dudas más frecuentes al leer el temario es cuánto cuenta cada área. Dos de ellas tienen el mismo peso, aunque evalúan aspectos distintos del trabajo.
+
+## Las cuatro áreas del eJPT
+
+Según la [ficha oficial del eJPT de INE](https://ine.com/security/certifications/ejpt-certification), la evaluación se reparte así.
+
+- **35 % · Pruebas de seguridad de equipos y redes.** Es el bloque con mayor peso individual.
+- **25 % · Metodologías de evaluación.** Corresponde a cómo se estructura una evaluación de seguridad.
+- **25 % · Auditoría de equipos y redes.** Es una categoría independiente de las pruebas de seguridad, aunque ambas mencionen equipos y redes.
+- **15 % · Pruebas de seguridad de aplicaciones web.** INE presenta el ámbito web por separado.
+
+Estos porcentajes indican el peso de los bloques. No permiten deducir cuántas preguntas hay de cada tema ni cuáles aparecieron en una convocatoria concreta.
+
+## Cómo leer el informe de INE
+
+INE indica que la corrección es automática y que los resultados suelen llegar en unas horas. El informe muestra el rendimiento por área. Al leerlo conviene distinguir dos cifras que a menudo se confunden.
+
+Por ejemplo, si en un informe ficticio aparece un **80 % en auditoría**, ese número describe el rendimiento dentro del bloque. El **25 %** de la lista anterior indica cuánto pesa ese bloque en la evaluación. Con esos dos datos por sí solos no puedes determinar el resultado final.
+
+## Del resultado al diario de estudio
+
+Para que la siguiente sesión tenga un objetivo concreto, elige un concepto del curso que aún te cueste explicar. Cierra los apuntes y escríbelo con tus palabras. Anota el punto exacto donde te quedaste en blanco.
 
 ## Una sesión de 45 minutos
 

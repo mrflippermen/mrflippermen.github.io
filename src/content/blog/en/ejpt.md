@@ -1,13 +1,34 @@
 ---
-title: "Preparing for the eJPT with a study journal"
-description: "A 45-minute routine and a reusable worksheet to tell what you remember from what still needs review."
+title: "What the eJPT covers and how to read the score report"
+description: "The four eJPT domains, their weights and a worked example of how to interpret the INE score breakdown."
 date: 2026-12-25
 category: estudio
 tags: [eJPT, learning, review]
 draft: false
 ---
 
-An explanation can feel obvious when you reread it. Close your notebook and try explaining it in your own words. The point where you draw a blank gives you a specific goal for your next session.
+The eJPT is an entry-level practical certification from INE Security. Two of its four domains carry equal weight, even though they cover different parts of a security assessment.
+
+## The four eJPT domains
+
+INE lists these weights on its [official eJPT certification page](https://ine.com/security/certifications/ejpt-certification).
+
+- **35% · Host and network penetration testing.** This is the largest individual domain.
+- **25% · Assessment methodologies.** This covers how a security assessment is structured.
+- **25% · Host and network auditing.** INE scores auditing separately from testing, even though both involve hosts and networks.
+- **15% · Web application penetration testing.** Web applications have their own domain.
+
+The percentages describe the weight of each domain. They do not tell you how many questions each topic has or what appeared in any particular sitting.
+
+## Reading the INE report
+
+INE says grading is automatic and results typically arrive within a few hours. The score report breaks down performance by domain. Two different percentages matter here.
+
+Suppose a fictional report shows **80% for auditing**. That figure describes performance within the domain. The **25%** above describes its weight in the assessment. Those two figures alone cannot tell you the overall result.
+
+## From results to a study journal
+
+Choose one course concept that you still find hard to explain. Close your notes and write it down in your own words. Record the exact point where you draw a blank.
 
 ## A 45-minute session
 
