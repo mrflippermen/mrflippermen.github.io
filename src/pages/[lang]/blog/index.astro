@@ -19,7 +19,7 @@ const description = es
   : 'Security studies and tests. What was observed, how it was verified and which questions remain open.';
 ---
 
-<ArchiveLayout title="Blog" description={description} image="/images/press/dfir-relojes.webp">
+<ArchiveLayout title="Blog" description={description} image="/images/press/blog.webp">
   <ArchiveFilter label={es ? 'Tipo de artículo' : 'Article type'} options={options} total={posts.length}
     placeholder={es ? 'Buscar en el blog' : 'Search the blog'}>
     {posts.map(({ slug, post, locale, category, date, displayDate }) => (
@@ -36,8 +36,9 @@ const description = es
 <style>
   article { padding: 1.7rem 0; border-bottom: 1px solid var(--site-line); overflow-wrap: anywhere; }
   article div { color: var(--site-berry); font: .85rem var(--font-mono); }
-  h2 { font: italic 800 clamp(1.8rem, 4vw, 3.4rem)/1.1 var(--site-display); margin: .7rem 0; }
-  a { color: inherit; }
+  h2 { font: italic 800 clamp(1.8rem, 3.4vw, 3rem)/1.1 var(--site-display); margin: .7rem 0; }
+  a { display: flex; align-items: center; justify-content: space-between; gap: .5rem; color: inherit; }
+  span { flex: none; }
   a:hover, span { color: var(--site-accent); }
   p { color: var(--site-muted); max-width: 65ch; }
 </style>
