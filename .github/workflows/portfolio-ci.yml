@@ -1,0 +1,24 @@
+name: Portfolio quality
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 15 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run build
+      - name: Verify bilingual landing pages
+        run: |
+          test -f dist/es/index.html
+          test -f dist/en/index.html
